@@ -11,12 +11,6 @@ the runner samples frames from that span (8 frames in the reported results) and
 asks a model to answer with a single letter. API errors are excluded from the
 denominator. An unparsed answer counts as wrong.
 
-Option order was re-randomized after the published numbers were collected, so
-the correct letter is not predictable from the item's place in a scene. The
-question text, the option texts, and which option is correct are unchanged.
-Re-running a model can still differ from the July 2026 table, because the
-underlying APIs are not deterministic.
-
 ## Run
 
 ```bash
