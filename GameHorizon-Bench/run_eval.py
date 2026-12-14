@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Dict, List, Sequence
 
 from gamehorizon_bench.models.base import MockClient
-from gamehorizon_bench.tasks.base import BenchItem, apply_video_root, load_items
+from gamehorizon_bench.tasks.base import BenchItem, apply_video_root, load_items, missing_videos
 from gamehorizon_bench.video import frame_data_url_at
 
 
@@ -119,7 +119,7 @@ def main() -> None:
     ap.add_argument("--retries", type=int, default=6)
     ap.add_argument("--no_frames", action="store_true", help="text-only ablation")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--out_dir", default="gamehorizon_bench/eval_results")
+    ap.add_argument("--out_dir", default="results")
     ap.add_argument("--skip_existing", action="store_true",
                     help="skip a model if its result json already exists (resume)")
     args = ap.parse_args()
@@ -127,6 +127,10 @@ def main() -> None:
     items = apply_video_root(load_items(args.items), args.video_root)
     if args.limit:
         items = items[: args.limit]
+    if not args.no_frames:
+        missing = missing_videos(items)
+        if missing:
+            raise SystemExit(f"{len(missing)} videos not found, e.g. {missing[0]}. Check --video-root.")
     stem = Path(args.items).stem.replace("_items", "")
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

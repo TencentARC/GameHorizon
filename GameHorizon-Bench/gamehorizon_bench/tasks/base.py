@@ -164,6 +164,11 @@ def load_items(path: str) -> List[BenchItem]:
     return items
 
 
+def missing_videos(items: Sequence[BenchItem]) -> List[str]:
+    paths = {source.video_path for item in items for source in item.frame_sources}
+    return sorted(p for p in paths if not Path(p).is_file())
+
+
 def apply_video_root(items: Sequence[BenchItem], root: Optional[str]) -> List[BenchItem]:
     """Join a dataset root onto relative video paths. Absolute paths are left as-is."""
     if not root:

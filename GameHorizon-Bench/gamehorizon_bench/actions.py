@@ -62,8 +62,6 @@ def load_keybinds(game: str, keybind_dir: Union[str, Path, None] = None) -> Dict
     if game not in GAME_TO_KEYBIND:
         return {}
     path = keybind_path(game, keybind_dir)
-    if not path.exists():
-        return {}
     return _normalize_keybinds(json.loads(path.read_text(encoding="utf-8")))
 
 

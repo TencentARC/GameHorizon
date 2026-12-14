@@ -117,8 +117,20 @@ def _parse_frame(raw: Dict[str, Any]) -> FrameAnn:
 
 
 def load_index(index_path: Union[str, Path, None] = None) -> List[Dict[str, Any]]:
+    """Load scene entries. Relative paths are resolved against the dataset root,
+    the parent of the annotations/ directory that holds merged_index.json."""
     path = Path(index_path) if index_path else MERGED_INDEX
-    return json.loads(Path(path).read_text(encoding="utf-8"))["scenes"]
+    if path is None:
+        raise ValueError("Set GAMEHORIZON_ANNOTATION_ROOT to the annotations directory.")
+    path = Path(path)
+    root = path.resolve().parent.parent
+    scenes = json.loads(path.read_text(encoding="utf-8"))["scenes"]
+    for entry in scenes:
+        for key in ("annotation_path", "video_path"):
+            value = entry.get(key)
+            if value and not Path(value).is_absolute():
+                entry[key] = str(root / value)
+    return scenes
 
 
 def load_scene(entry: Dict[str, Any], *, require_video: bool = True) -> Scene:

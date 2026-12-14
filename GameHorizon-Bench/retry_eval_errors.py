@@ -11,9 +11,9 @@ Usage:
   PYTHONPATH=. python retry_eval_errors.py \
       --results_dir results --video-root /path/to/GameHorizon-Bench-Offline --parallel 16
   # single file:
-  PYTHONPATH=. python gamehorizon_bench/retry_eval_errors.py --result <path.json>
+  PYTHONPATH=. python retry_eval_errors.py --result <path.json> --video-root ...
   # dry run:
-  PYTHONPATH=. python gamehorizon_bench/retry_eval_errors.py --task t1_main --dry-run
+  PYTHONPATH=. python retry_eval_errors.py --task t1_main --dry-run
 """
 from __future__ import annotations
 
@@ -23,8 +23,8 @@ import json
 from pathlib import Path
 from typing import Dict, List
 
-from gamehorizon_bench.tasks.base import apply_video_root, load_items
-from gamehorizon_bench.run_eval import acc_over, eval_items, make_client, per_game_acc
+from gamehorizon_bench.tasks.base import apply_video_root, load_items, missing_videos
+from run_eval import acc_over, eval_items, make_client, per_game_acc
 
 
 def _failed_ids(per_item: Dict[str, dict], include_unparsed: bool) -> List[str]:
@@ -55,6 +55,9 @@ def retry_file(path: Path, parallel: int, retries: int, include_unparsed: bool,
     if not items:
         print(f"    [warn] none of the failed ids found in {items_file}")
         return 0
+    missing = missing_videos(items)
+    if missing:
+        raise SystemExit(f"{len(missing)} videos not found, e.g. {missing[0]}. Check --video-root.")
 
     max_frames = d.get("max_frames", 8)
     client = make_client(model, max_frames, retries=retries)
@@ -78,7 +81,7 @@ def retry_file(path: Path, parallel: int, retries: int, include_unparsed: bool,
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results_dir", default="gamehorizon_bench/eval_results")
+    ap.add_argument("--results_dir", default="results")
     ap.add_argument("--task", default="", help="task stem to glob (e.g. t1_main); empty = all")
     ap.add_argument("--result", default="", help="single result json path (overrides --task)")
     ap.add_argument("--video-root", default="",

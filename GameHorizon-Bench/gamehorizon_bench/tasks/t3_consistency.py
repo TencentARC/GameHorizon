@@ -59,7 +59,7 @@ def build_t3_consistency_items(
     """Build Task3 consistency items (Mid/Fine [+Actions]).
 
     with_action=True uses pair_bundle_fn (MAIN); with_action=False uses pair_fn
-    (variant B). The chosen distractor fn must be supplied (per-game Venus)."""
+    (variant B). The chosen distractor fn must be supplied (per-game LLM)."""
     rng = rng or random.Random()
     h = build_hierarchy(scene)
     dfn = pair_bundle_fn if with_action else pair_fn

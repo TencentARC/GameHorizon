@@ -1,4 +1,4 @@
-"""LLM (Venus) distractor generation, adapted to be per-game.
+"""LLM distractor generation, adapted to be per-game.
 
 Same method as the old benchmark — minimal single-object/action perturbations
 that stay fluent and internally consistent — but the game name is injected and

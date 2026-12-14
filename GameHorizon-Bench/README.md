@@ -42,14 +42,17 @@ PYTHONPATH=. python retry_eval_errors.py \
 ## Rebuild the questions
 
 `build_items.py` and `build_variants.py` regenerate the bank from per-frame
-annotations. They need the annotation index, keybind maps, and an
+annotations. They need the annotations, keybind maps, and an
 OpenAI-compatible model for the generated distractors.
 
 ```bash
-export GAMEHORIZON_ANNOTATION_ROOT=/path/to/annotations
-export GAMEHORIZON_KEYBIND_DIR=/path/to/keybinds
+hf download TencentARC/GameHorizon-Data --repo-type dataset \
+  --include 'GameHorizon-Bench-Offline/**' 'keybinds/*' --local-dir ./data
+
+export GAMEHORIZON_ANNOTATION_ROOT=./data/GameHorizon-Bench-Offline/annotations
+export GAMEHORIZON_KEYBIND_DIR=./data/keybinds
 export OPENAI_BASE_URL=... OPENAI_API_KEY=...
-PYTHONPATH=. python build_items.py --task t1 --total 1000
+PYTHONPATH=. python build_items.py --task t1 --total 1000 --out_dir rebuilt
 ```
 
 The released `items/` are the frozen bank. Rebuilding is not required to evaluate.

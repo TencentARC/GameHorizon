@@ -9,14 +9,14 @@ the same anchor.
   Task1 (main = C): B,D reuse C's options (current-target, only prompt differs);
                     A/E,F,G build a next-target MCQ per anchor (real distractors).
   Task2 (main = decomposition): variant A = the 250 subset; variant B = summary
-                    (abstraction) on the same L2 parents (Venus fallback).
+                    (abstraction) on the same L2 parents (LLM fallback).
   Task3 (main = consistency+action): variant A = the 250 subset; variant B =
-                    no-action (Mid|Fine only) on the same anchors (Venus pair_fn).
+                    no-action (Mid|Fine only) on the same anchors (LLM pair_fn).
 
 Usage:
-  PYTHONPATH=. python gamehorizon_bench/build_variants.py --task t1 --n 250
-  PYTHONPATH=. python gamehorizon_bench/build_variants.py --task t2 --n 250   # needs API
-  PYTHONPATH=. python gamehorizon_bench/build_variants.py --task t3 --n 250   # needs API
+  PYTHONPATH=. python build_variants.py --task t1 --n 250
+  PYTHONPATH=. python build_variants.py --task t2 --n 250   # needs API
+  PYTHONPATH=. python build_variants.py --task t3 --n 250   # needs API
 """
 from __future__ import annotations
 
@@ -158,7 +158,7 @@ def build_t1_variants(main_items: List[BenchItem], index, n: int, seed: int) -> 
     return out
 
 
-# ---- Task2 / Task3 variant B (need Venus) ---------------------------------
+# ---- Task2 / Task3 variant B (need an LLM) --------------------------------
 
 def build_t2_variant_b(frozen: List[BenchItem], index, seed: int) -> List[BenchItem]:
     """Summary (abstraction) on the same L2 parents as the frozen decomposition."""
@@ -168,9 +168,9 @@ def build_t2_variant_b(frozen: List[BenchItem], index, seed: int) -> List[BenchI
         _dedup_ordered, _take_uniform, _word_len, _QUESTION, collect_instruction_pool,
     )
     from gamehorizon_bench.distractors import make_perturbation_fn
-    from gamehorizon_bench.models.client import OpenAICompatibleClient as VenusClient
+    from gamehorizon_bench.models.client import OpenAICompatibleClient
 
-    client = VenusClient("gemini-3.6-flash", temperature=0.7, max_retries=3)
+    client = OpenAICompatibleClient("gemini-3.6-flash", temperature=0.7, max_retries=3)
     emap = _entry_map(index)
     scene_cache: Dict[str, object] = {}
     all_scenes = None
@@ -232,9 +232,9 @@ def build_t3_variant_b(frozen: List[BenchItem], index, seed: int, parallel: int)
     from gamehorizon_bench.segment import build_hierarchy
     from gamehorizon_bench.tasks.t3_consistency import _render_pair, _QUESTION_PAIR
     from gamehorizon_bench.distractors import make_pair_fn
-    from gamehorizon_bench.models.client import OpenAICompatibleClient as VenusClient
+    from gamehorizon_bench.models.client import OpenAICompatibleClient
 
-    client = VenusClient("gemini-3.6-flash", temperature=0.7, max_retries=3)
+    client = OpenAICompatibleClient("gemini-3.6-flash", temperature=0.7, max_retries=3)
     emap = _entry_map(index)
     pair_fns: Dict[str, object] = {}
 
@@ -300,7 +300,7 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=250)
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--parallel", type=int, default=50)
-    ap.add_argument("--items_dir", default="gamehorizon_bench/items")
+    ap.add_argument("--items_dir", default="items")
     args = ap.parse_args()
 
     out_dir = Path(args.items_dir)

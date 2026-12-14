@@ -12,10 +12,10 @@ and without reasoning) and results that live in a subdirectory can both be
 addressed, and partial or smoke-test files can never sneak in.
 
 Usage:
-  PYTHONPATH=. python gamehorizon_bench/aggregate.py --task t1_main \
-      --results_dir gamehorizon_bench/eval_results
-  PYTHONPATH=. python gamehorizon_bench/aggregate.py --task all \
-      --manifest gamehorizon_bench/eval_results/leaderboard_manifest.json
+  PYTHONPATH=. python aggregate.py --task t1_main \
+      --results_dir results
+  PYTHONPATH=. python aggregate.py --task all \
+      --manifest results/leaderboard_manifest.json
 """
 from __future__ import annotations
 
@@ -136,7 +136,7 @@ def overall_table(by_task: Dict[str, List[dict]]) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", required=True, help="task stem (e.g. t1_main), or 'all'")
-    ap.add_argument("--results_dir", default="gamehorizon_bench/eval_results")
+    ap.add_argument("--results_dir", default="results")
     ap.add_argument("--manifest", help="leaderboard_manifest.json; one file per row")
     ap.add_argument("--per_game", action="store_true", help="include per-game breakdown")
     args = ap.parse_args()

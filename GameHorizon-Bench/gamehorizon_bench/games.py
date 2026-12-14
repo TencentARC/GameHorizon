@@ -95,11 +95,29 @@ def camera_config(game: str) -> dict:
     return CAMERA_CONFIG.get(game, CAMERA_DEFAULT)
 
 
+# Layout of keybinds/ in TencentARC/GameHorizon-Data: <dir>/<file>.
+GAME_TO_HF_KEYBIND = {
+    "apex_legends": "apex_legends/Apex_Legends_keybinds.json",
+    "cyberpunk_2077": "cyberpunk_2077/Cyberpunk_2077_keybinds.json",
+    "eldenring": "eldenring/EldenRing_keybinds.json",
+    "eldenring_nightreign": "eldenring_nightreign/EldenRing_NightReign_keybinds.json",
+    "gta5": "gta5/GTA5_keybinds.json",
+    "minecraft": "minecraft/Minecraft_keybinds.json",
+    "roco_kingdom_world": "roco_kingdom_world/Roco_Kingdom_World_keybinds.json",
+    "the_witcher3": "the_witcher_3/The_Witcher_3_keybinds.json",
+    "watch_dogs2": "watch_dogs_2/Watch_Dogs_2_keybinds.json",
+    "wuthering_waves": "wuthering_waves/Wuthering_Waves_keybinds.json",
+}
+
+
 def keybind_path(game: str, keybind_dir: Path | str | None = None) -> Path:
     d = Path(keybind_dir) if keybind_dir else KEYBIND_DIR
     if d is None:
         raise ValueError("Set GAMEHORIZON_KEYBIND_DIR to the keybind directory.")
-    return d / GAME_TO_KEYBIND[game]
+    for rel in (GAME_TO_HF_KEYBIND.get(game), GAME_TO_KEYBIND[game]):
+        if rel and (d / rel).is_file():
+            return d / rel
+    raise FileNotFoundError(f"no keybind file for {game} under {d}")
 
 
 def display_name(game: str) -> str:

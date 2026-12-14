@@ -9,8 +9,7 @@ This module handles MAIN lines. Variant (aligned-250) generation reuses the
 frozen ids emitted here (see build_variants.py, later).
 
 Usage (Task1 main, no API needed):
-  PYTHONPATH=. python gamehorizon_bench/build_items.py --task t1 --total 1000 \
-      --out_dir gamehorizon_bench/items
+  PYTHONPATH=. python build_items.py --task t1 --total 1000 --out_dir items
 """
 from __future__ import annotations
 
@@ -139,7 +138,7 @@ def write_questions_md(items: Sequence[BenchItem], path: Path) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-# ---- Venus distractor client (per-game fns cached) ------------------------
+# ---- Distractor client (per-game fns cached) ------------------------------
 
 _DISTRACTOR_MODEL = "gemini-3.6-flash"
 _client = None
@@ -150,8 +149,8 @@ _pair_bundle_cache: Dict[str, Callable] = {}
 def _get_client():
     global _client
     if _client is None:
-        from gamehorizon_bench.models.client import OpenAICompatibleClient as VenusClient
-        _client = VenusClient(_DISTRACTOR_MODEL, temperature=0.7, max_retries=3)
+        from gamehorizon_bench.models.client import OpenAICompatibleClient
+        _client = OpenAICompatibleClient(_DISTRACTOR_MODEL, temperature=0.7, max_retries=3)
     return _client
 
 
@@ -183,8 +182,8 @@ def _t2_main_build(scene: Scene, rng: random.Random) -> List[BenchItem]:
 
 
 def generate_task3(index: List[dict], total: int, seed: int, parallel: int) -> List[BenchItem]:
-    """Task3 consistency (Venus-heavy). 3 phases: (1) build capped anchor specs
-    per scene without Venus, (2) select to per-game quota, (3) generate coherent
+    """Task3 consistency (LLM-heavy). 3 phases: (1) build capped anchor specs
+    per scene without the LLM, (2) select to per-game quota, (3) generate coherent
     distractors in parallel."""
     from gamehorizon_bench.tasks.t3_consistency import build_t3_consistency_items
 
@@ -192,7 +191,7 @@ def generate_task3(index: List[dict], total: int, seed: int, parallel: int) -> L
     quota = compute_quota(by_game, total)
     rng = random.Random(seed)
 
-    # per game: cap per scene so we don't over-call Venus
+    # per game: cap per scene so we don't over-call the LLM
     selected: List[tuple] = []  # (game, entry, cap)
     for game in sorted(by_game):
         entries = by_game[game][:]
@@ -219,7 +218,7 @@ def generate_task3(index: List[dict], total: int, seed: int, parallel: int) -> L
             if alloc.get(k):
                 selected.append((game, e, alloc[k]))
 
-    # build items per selected scene (Venus inside build fn); parallelize across scenes
+    # build items per selected scene (LLM inside build fn); parallelize across scenes
     def one(spec):
         game, entry, cap = spec
         sc = load_scene(entry)
@@ -267,12 +266,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", required=True, choices=["t1", "t2", "t3"])
     ap.add_argument("--total", type=int, default=1000)
-    ap.add_argument("--out_dir", default="gamehorizon_bench/items")
+    ap.add_argument("--out_dir", default="items")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--max_per_scene", type=int, default=0)
-    ap.add_argument("--parallel", type=int, default=50, help="Task3 Venus concurrency")
+    ap.add_argument("--parallel", type=int, default=50, help="Task3 LLM concurrency")
     ap.add_argument("--distractor_model", default="gemini-3.6-flash",
-                    help="Venus model for distractor generation")
+                    help="model for distractor generation")
     args = ap.parse_args()
 
     _DISTRACTOR_MODEL = args.distractor_model
