@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Optional, Sequence
 
-from gamehorizon_bench.tasks.base import letter, render_options
+from gamehorizon_bench_offline.tasks.base import letter, render_options
 
 MCQ_SYSTEM = (
     "You are evaluating a game-playing agent's understanding. Answer the"

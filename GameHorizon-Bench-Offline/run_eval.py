@@ -24,9 +24,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Dict, List, Sequence
 
-from gamehorizon_bench.models.base import MockClient
-from gamehorizon_bench.tasks.base import BenchItem, apply_video_root, load_items, missing_videos
-from gamehorizon_bench.video import frame_data_url_at
+from gamehorizon_bench_offline.models.base import MockClient
+from gamehorizon_bench_offline.tasks.base import BenchItem, apply_video_root, load_items, missing_videos
+from gamehorizon_bench_offline.video import frame_data_url_at
 
 
 def resolve_urls(item: BenchItem, max_frames: int) -> List[str]:
@@ -48,7 +48,7 @@ def resolve_urls(item: BenchItem, max_frames: int) -> List[str]:
 def make_client(model: str, max_frames: int, retries: int = 6, backoff: float = 4.0):
     if model.startswith("mock-"):
         return MockClient(model[len("mock-"):])
-    from gamehorizon_bench.models.client import OpenAICompatibleClient
+    from gamehorizon_bench_offline.models.client import OpenAICompatibleClient
     return OpenAICompatibleClient(model, max_frames=max_frames, temperature=0.0,
                        max_retries=retries, backoff=backoff)
 

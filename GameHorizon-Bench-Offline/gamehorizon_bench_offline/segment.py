@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import List, Sequence
 
-from gamehorizon_bench.schema import FrameAnn, InstructionLevel, Scene
+from gamehorizon_bench_offline.schema import FrameAnn, InstructionLevel, Scene
 
 
 @dataclass

@@ -11,11 +11,11 @@ from __future__ import annotations
 import random
 from typing import Callable, Dict, List, Optional, Sequence
 
-from gamehorizon_bench.games import display_name
-from gamehorizon_bench.schema import InstructionLevel, Scene
-from gamehorizon_bench.segment import build_hierarchy
-from gamehorizon_bench.tasks.base import BenchItem, build_mcq, frame_source_for
-from gamehorizon_bench.tasks.t2_abstraction import _dedup_ordered, _take_uniform
+from gamehorizon_bench_offline.games import display_name
+from gamehorizon_bench_offline.schema import InstructionLevel, Scene
+from gamehorizon_bench_offline.segment import build_hierarchy
+from gamehorizon_bench_offline.tasks.base import BenchItem, build_mcq, frame_source_for
+from gamehorizon_bench_offline.tasks.t2_abstraction import _dedup_ordered, _take_uniform
 
 TASK_NAME = "T2_decomposition"
 

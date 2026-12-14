@@ -23,10 +23,10 @@ from typing import Callable, Dict, List, Optional, Sequence
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from gamehorizon_bench.games import GAMES
-from gamehorizon_bench.loader import load_index, load_scene, scene_key
-from gamehorizon_bench.schema import Scene
-from gamehorizon_bench.tasks.base import BenchItem, letter, save_items
+from gamehorizon_bench_offline.games import GAMES
+from gamehorizon_bench_offline.loader import load_index, load_scene, scene_key
+from gamehorizon_bench_offline.schema import Scene
+from gamehorizon_bench_offline.tasks.base import BenchItem, letter, save_items
 
 
 def scenes_by_game(index: List[dict]) -> Dict[str, List[dict]]:
@@ -149,21 +149,21 @@ _pair_bundle_cache: Dict[str, Callable] = {}
 def _get_client():
     global _client
     if _client is None:
-        from gamehorizon_bench.models.client import OpenAICompatibleClient
+        from gamehorizon_bench_offline.models.client import OpenAICompatibleClient
         _client = OpenAICompatibleClient(_DISTRACTOR_MODEL, temperature=0.7, max_retries=3)
     return _client
 
 
 def _perturb_fn(game: str):
     if game not in _perturb_cache:
-        from gamehorizon_bench.distractors import make_perturbation_fn
+        from gamehorizon_bench_offline.distractors import make_perturbation_fn
         _perturb_cache[game] = make_perturbation_fn(_get_client(), game)
     return _perturb_cache[game]
 
 
 def _pair_bundle_gen(game: str):
     if game not in _pair_bundle_cache:
-        from gamehorizon_bench.distractors import make_pair_bundle_fn
+        from gamehorizon_bench_offline.distractors import make_pair_bundle_fn
         _pair_bundle_cache[game] = make_pair_bundle_fn(_get_client(), game)
     return _pair_bundle_cache[game]
 
@@ -171,13 +171,13 @@ def _pair_bundle_gen(game: str):
 # ---- task builders --------------------------------------------------------
 
 def _t1_main_build(scene: Scene, rng: random.Random) -> List[BenchItem]:
-    from gamehorizon_bench.tasks.t1_temporal import build_t1_items, VARIANT_GRID, MAIN_VARIANT
+    from gamehorizon_bench_offline.tasks.t1_temporal import build_t1_items, VARIANT_GRID, MAIN_VARIANT
     cfg, tgt = VARIANT_GRID[MAIN_VARIANT]
     return build_t1_items(scene, input_config=cfg, target=tgt, rng=rng)
 
 
 def _t2_main_build(scene: Scene, rng: random.Random) -> List[BenchItem]:
-    from gamehorizon_bench.tasks.t2_decomposition import build_t2_decomposition_items
+    from gamehorizon_bench_offline.tasks.t2_decomposition import build_t2_decomposition_items
     return build_t2_decomposition_items(scene, rng=rng, distractor_fn=_perturb_fn(scene.game))
 
 
@@ -185,7 +185,7 @@ def generate_task3(index: List[dict], total: int, seed: int, parallel: int) -> L
     """Task3 consistency (LLM-heavy). 3 phases: (1) build capped anchor specs
     per scene without the LLM, (2) select to per-game quota, (3) generate coherent
     distractors in parallel."""
-    from gamehorizon_bench.tasks.t3_consistency import build_t3_consistency_items
+    from gamehorizon_bench_offline.tasks.t3_consistency import build_t3_consistency_items
 
     by_game = scenes_by_game(index)
     quota = compute_quota(by_game, total)

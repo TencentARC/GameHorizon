@@ -12,8 +12,8 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
-from gamehorizon_bench.games import MERGED_INDEX
-from gamehorizon_bench.schema import (
+from gamehorizon_bench_offline.games import MERGED_INDEX
+from gamehorizon_bench_offline.schema import (
     FrameAnn,
     InstructionLevel,
     KeyEvent,

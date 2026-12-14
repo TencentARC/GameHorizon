@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Set
 
-from gamehorizon_bench.actions import (
+from gamehorizon_bench_offline.actions import (
     ActionPhase,
     ActionState,
     camera_thresholds,
@@ -18,8 +18,8 @@ from gamehorizon_bench.actions import (
     segment_action_phases,
     summarize_segment,
 )
-from gamehorizon_bench.schema import InstructionLevel, Scene
-from gamehorizon_bench.segment import InstructionSegment, build_hierarchy
+from gamehorizon_bench_offline.schema import InstructionLevel, Scene
+from gamehorizon_bench_offline.segment import InstructionSegment, build_hierarchy
 
 
 @dataclass

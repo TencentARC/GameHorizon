@@ -12,17 +12,17 @@ from __future__ import annotations
 import random
 from typing import Callable, List, Optional
 
-from gamehorizon_bench.actions import (
+from gamehorizon_bench_offline.actions import (
     camera_thresholds,
     compact_action_sequence,
     decode_action_states,
     load_keybinds,
     segment_action_phases,
 )
-from gamehorizon_bench.games import display_name
-from gamehorizon_bench.schema import Scene
-from gamehorizon_bench.segment import build_hierarchy
-from gamehorizon_bench.tasks.base import BenchItem, frame_source_for
+from gamehorizon_bench_offline.games import display_name
+from gamehorizon_bench_offline.schema import Scene
+from gamehorizon_bench_offline.segment import build_hierarchy
+from gamehorizon_bench_offline.tasks.base import BenchItem, frame_source_for
 
 TASK_NAME = "T3_consistency"
 

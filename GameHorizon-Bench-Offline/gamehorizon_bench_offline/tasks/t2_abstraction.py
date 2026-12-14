@@ -9,10 +9,10 @@ from __future__ import annotations
 import random
 from typing import Callable, Dict, List, Optional, Sequence
 
-from gamehorizon_bench.games import display_name
-from gamehorizon_bench.schema import InstructionLevel, Scene
-from gamehorizon_bench.segment import build_hierarchy
-from gamehorizon_bench.tasks.base import (
+from gamehorizon_bench_offline.games import display_name
+from gamehorizon_bench_offline.schema import InstructionLevel, Scene
+from gamehorizon_bench_offline.segment import build_hierarchy
+from gamehorizon_bench_offline.tasks.base import (
     BenchItem,
     build_mcq,
     frame_source_for,

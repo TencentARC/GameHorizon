@@ -9,7 +9,7 @@ import os
 import time
 from typing import Optional, Sequence
 
-from gamehorizon_bench.models.base import MCQ_SYSTEM, VLMClient
+from gamehorizon_bench_offline.models.base import MCQ_SYSTEM, VLMClient
 
 _RETRYABLE = ("429", "500", "502", "503", "504", "繁忙", "busy", "timeout", "Timeout", "overloaded")
 

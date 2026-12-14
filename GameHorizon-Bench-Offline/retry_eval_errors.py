@@ -23,7 +23,7 @@ import json
 from pathlib import Path
 from typing import Dict, List
 
-from gamehorizon_bench.tasks.base import apply_video_root, load_items, missing_videos
+from gamehorizon_bench_offline.tasks.base import apply_video_root, load_items, missing_videos
 from run_eval import acc_over, eval_items, make_client, per_game_acc
 
 

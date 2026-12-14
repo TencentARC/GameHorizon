@@ -18,8 +18,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Union
 
-from gamehorizon_bench.games import GAME_TO_KEYBIND, camera_config, keybind_path
-from gamehorizon_bench.schema import FrameAnn, Scene
+from gamehorizon_bench_offline.games import GAME_TO_KEYBIND, camera_config, keybind_path
+from gamehorizon_bench_offline.schema import FrameAnn, Scene
 
 # Fallback thresholds; per-game values come from games.CAMERA_CONFIG and are
 # threaded through the functions below (see camera_thresholds()).

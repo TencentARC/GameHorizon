@@ -16,8 +16,8 @@ from __future__ import annotations
 import re
 from typing import Callable, List, Sequence
 
-from gamehorizon_bench.games import display_name
-from gamehorizon_bench.schema import InstructionLevel
+from gamehorizon_bench_offline.games import display_name
+from gamehorizon_bench_offline.schema import InstructionLevel
 
 # Game-agnostic guidance shared by every prompt. {game} is the display name.
 _CHANGE_RULE = (

@@ -29,10 +29,10 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List
 
-from gamehorizon_bench.games import display_name
-from gamehorizon_bench.loader import load_index, load_scene
-from gamehorizon_bench.schema import InstructionLevel
-from gamehorizon_bench.tasks.base import BenchItem, load_items, save_items
+from gamehorizon_bench_offline.games import display_name
+from gamehorizon_bench_offline.loader import load_index, load_scene
+from gamehorizon_bench_offline.schema import InstructionLevel
+from gamehorizon_bench_offline.tasks.base import BenchItem, load_items, save_items
 from build_items import write_questions_md
 
 
@@ -70,13 +70,13 @@ def _entry_map(index):
 def build_t1_variants(main_items: List[BenchItem], index, n: int, seed: int) -> Dict[str, List[BenchItem]]:
     """Freeze n anchors that are valid for BOTH current- and next-target, so all
     seven variants (A-G) align to exactly the same n items."""
-    from gamehorizon_bench.actions import (
+    from gamehorizon_bench_offline.actions import (
         camera_thresholds, compact_action_sequence, decode_action_states,
         load_keybinds, segment_action_phases,
     )
-    from gamehorizon_bench.segment import build_hierarchy, segment_by_level
-    from gamehorizon_bench.tasks.base import build_mcq, length_matched_distractors
-    from gamehorizon_bench.tasks.t1_temporal import _PREFIX, _TAIL, _seq_len
+    from gamehorizon_bench_offline.segment import build_hierarchy, segment_by_level
+    from gamehorizon_bench_offline.tasks.base import build_mcq, length_matched_distractors
+    from gamehorizon_bench_offline.tasks.t1_temporal import _PREFIX, _TAIL, _seq_len
 
     emap = _entry_map(index)
     # scene-level cache of everything needed (computed once per scene)
@@ -162,13 +162,13 @@ def build_t1_variants(main_items: List[BenchItem], index, n: int, seed: int) -> 
 
 def build_t2_variant_b(frozen: List[BenchItem], index, seed: int) -> List[BenchItem]:
     """Summary (abstraction) on the same L2 parents as the frozen decomposition."""
-    from gamehorizon_bench.segment import build_hierarchy
-    from gamehorizon_bench.tasks.base import build_mcq, length_matched_distractors
-    from gamehorizon_bench.tasks.t2_abstraction import (
+    from gamehorizon_bench_offline.segment import build_hierarchy
+    from gamehorizon_bench_offline.tasks.base import build_mcq, length_matched_distractors
+    from gamehorizon_bench_offline.tasks.t2_abstraction import (
         _dedup_ordered, _take_uniform, _word_len, _QUESTION, collect_instruction_pool,
     )
-    from gamehorizon_bench.distractors import make_perturbation_fn
-    from gamehorizon_bench.models.client import OpenAICompatibleClient
+    from gamehorizon_bench_offline.distractors import make_perturbation_fn
+    from gamehorizon_bench_offline.models.client import OpenAICompatibleClient
 
     client = OpenAICompatibleClient("gemini-3.6-flash", temperature=0.7, max_retries=3)
     emap = _entry_map(index)
@@ -229,10 +229,10 @@ def build_t2_variant_b(frozen: List[BenchItem], index, seed: int) -> List[BenchI
 def build_t3_variant_b(frozen: List[BenchItem], index, seed: int, parallel: int) -> List[BenchItem]:
     """No-action (Mid|Fine only) on the same anchors as the frozen with-action items."""
     from concurrent.futures import ThreadPoolExecutor, as_completed
-    from gamehorizon_bench.segment import build_hierarchy
-    from gamehorizon_bench.tasks.t3_consistency import _render_pair, _QUESTION_PAIR
-    from gamehorizon_bench.distractors import make_pair_fn
-    from gamehorizon_bench.models.client import OpenAICompatibleClient
+    from gamehorizon_bench_offline.segment import build_hierarchy
+    from gamehorizon_bench_offline.tasks.t3_consistency import _render_pair, _QUESTION_PAIR
+    from gamehorizon_bench_offline.distractors import make_pair_fn
+    from gamehorizon_bench_offline.models.client import OpenAICompatibleClient
 
     client = OpenAICompatibleClient("gemini-3.6-flash", temperature=0.7, max_retries=3)
     emap = _entry_map(index)

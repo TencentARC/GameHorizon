@@ -17,7 +17,7 @@ from __future__ import annotations
 import random
 from typing import Callable, Dict, List, Optional, Sequence
 
-from gamehorizon_bench.actions import (
+from gamehorizon_bench_offline.actions import (
     ActionState,
     camera_thresholds,
     compact_action_sequence,
@@ -25,10 +25,10 @@ from gamehorizon_bench.actions import (
     load_keybinds,
     segment_action_phases,
 )
-from gamehorizon_bench.games import display_name
-from gamehorizon_bench.schema import InstructionLevel, Scene
-from gamehorizon_bench.segment import InstructionSegment, build_hierarchy, segment_by_level
-from gamehorizon_bench.tasks.base import (
+from gamehorizon_bench_offline.games import display_name
+from gamehorizon_bench_offline.schema import InstructionLevel, Scene
+from gamehorizon_bench_offline.segment import InstructionSegment, build_hierarchy, segment_by_level
+from gamehorizon_bench_offline.tasks.base import (
     BenchItem,
     build_mcq,
     frame_source_for,
