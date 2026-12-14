@@ -7,7 +7,7 @@
     <a href="https://gamehorizon-suite.github.io/#benchmark"><img src="https://img.shields.io/badge/🏆_Leaderboard-Online-F59E0B?style=for-the-badge&labelColor=2B2F3A"></a>
     <br>
     <a href="GameHorizon-Annotator"><img src="https://img.shields.io/badge/🏗️_Annotator-Released-10B981?style=for-the-badge&labelColor=2B2F3A"></a>
-    <a href="GameHorizon-Bench"><img src="https://img.shields.io/badge/📊_Benchmark-Released-14B8A6?style=for-the-badge&labelColor=2B2F3A"></a>
+    <a href="GameHorizon-Bench-Offline"><img src="https://img.shields.io/badge/📊_Benchmark-Released-14B8A6?style=for-the-badge&labelColor=2B2F3A"></a>
     <a href="#"><img src="https://img.shields.io/badge/🤗_Dataset-Coming_Soon-0EA5E9?style=for-the-badge&labelColor=2B2F3A"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/⚖️_License-Apache_2.0-8B5CF6?style=for-the-badge&labelColor=2B2F3A"></a>
   </p>
@@ -29,7 +29,7 @@
 
 ## 📢 News
 
-- **[2026.12.14]** 📊 Offline **GameHorizon-Bench** questions and evaluation code are released in [**GameHorizon-Bench**](GameHorizon-Bench): 5,750 multiple-choice questions, the runner, and the question-generation scripts. Recordings stay in [**GameHorizon-Bench-Offline**](https://huggingface.co/datasets/TencentARC/GameHorizon-Data).
+- **[2026.12.14]** 📊 Offline **GameHorizon-Bench** questions and evaluation code are released in [**GameHorizon-Bench-Offline**](GameHorizon-Bench-Offline): 5,750 multiple-choice questions, the runner, and the question-generation scripts. Recordings are on [**Hugging Face**](https://huggingface.co/datasets/TencentARC/GameHorizon-Data).
 - **[2026.11.25]** 📊 Offline **GameHorizon-Bench** data is released — 99 recordings (122 hours) and 290 annotated scenes, with per-frame actions and Level-1/2/3 instructions, under [**GameHorizon-Bench-Offline**](https://huggingface.co/datasets/TencentARC/GameHorizon-Data) on Hugging Face.
 - **[2026.11.11]** 🏗️ [**GameHorizon-Annotator**](GameHorizon-Annotator) is released — the automated pipeline that builds our multi-horizon instruction pyramid! Along with it, we release [**GameHorizon-Annotator-Demo**](https://huggingface.co/datasets/TencentARC/GameHorizon-Data) and the **keybind maps for all 21 titles** so you can run the whole pipeline right away. 
 - **[2026.10.26]** ⏳ Due to our company's internal approval process, the release will be delayed by one week. We will start releasing next week, beginning with the **Annotator**. Sorry for the delay and thanks for your patience! 🙏
@@ -45,7 +45,7 @@ We are actively preparing the release of our code, benchmark, and data. Star the
 - [x] 🏆 [Public leaderboard](https://gamehorizon-suite.github.io/#benchmark)
 - [x] 🏗️ [GameHorizon-Annotator](GameHorizon-Annotator) — annotation toolkit & pipeline
 - [x] 📊 [GameHorizon-Bench (offline) data](https://huggingface.co/datasets/TencentARC/GameHorizon-Data) — recordings and per-frame annotations
-- [x] 📊 [GameHorizon-Bench (offline)](GameHorizon-Bench) — MCQ suite and evaluation code
+- [x] 📊 [GameHorizon-Bench (offline)](GameHorizon-Bench-Offline) — MCQ suite and evaluation code
 - [ ] 📊 GameHorizon-Bench (online) — online task environments
 - [ ] 🎯 GameHorizon-Data — 5,000-hour AAA gameplay corpus
 

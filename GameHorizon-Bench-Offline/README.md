@@ -1,4 +1,4 @@
-# GameHorizon-Bench (offline)
+# GameHorizon-Bench-Offline
 
 Multiple-choice evaluation for the offline track of GameHorizon. The questions
 are here. The recordings and per-frame annotations are in
