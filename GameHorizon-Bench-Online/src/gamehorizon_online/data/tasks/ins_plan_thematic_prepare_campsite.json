@@ -1,0 +1,370 @@
+{
+  "schema_version": 2,
+  "name": "ins_plan_thematic_prepare_campsite",
+  "level2_text": "Prepare the travel campsite by setting up the sleeping area, lighting the entrance, cooking food, and storing navigation equipment.",
+  "relation_type": "thematic",
+  "source": {
+    "dataset": "synthetic",
+    "id": "synthetic_thematic_prepare_campsite_v1",
+    "compose_type": "thematic",
+    "is_gui": true,
+    "k": 4,
+    "num_steps": 4,
+    "created_date": "2026-08-23",
+    "derivation": {
+      "kind": "user_composed",
+      "description": "Prepare four independent parts of a compact travel campsite using placement, cooking, and container interactions in any order."
+    }
+  },
+  "scene": {
+    "landmarks": {
+      "sleeping_pad": {
+        "min": [
+          -1.5,
+          -0.5,
+          -11.5
+        ],
+        "max": [
+          1.5,
+          0.5,
+          -8.5
+        ]
+      },
+      "entrance_marker": {
+        "min": [
+          -0.5,
+          -0.5,
+          -5.5
+        ],
+        "max": [
+          0.5,
+          0.5,
+          -4.5
+        ]
+      },
+      "smoker_station": {
+        "min": [
+          -6.0,
+          -1.0,
+          -10.0
+        ],
+        "max": [
+          -2.0,
+          2.0,
+          -6.0
+        ]
+      },
+      "chest_station": {
+        "min": [
+          2.0,
+          -1.0,
+          -10.0
+        ],
+        "max": [
+          6.0,
+          2.0,
+          -6.0
+        ]
+      },
+      "work_area": {
+        "min": [
+          -7.0,
+          -1.0,
+          -12.0
+        ],
+        "max": [
+          7.0,
+          5.0,
+          -3.0
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "red_bed",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "torch",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "cod",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "coal",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "compass",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "cooked_cod",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "equipped_item",
+          "target": "red_bed"
+        },
+        {
+          "kind": "voxel_count",
+          "target": "red_bed",
+          "landmark": "sleeping_pad",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "torch",
+          "landmark": "entrance_marker",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "wall_torch",
+          "landmark": "entrance_marker",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "smoker",
+          "landmark": "smoker_station",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "chest",
+          "landmark": "chest_station",
+          "minimum": 1,
+          "maximum": 1
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty peaceful",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/gamerule doMobSpawning false",
+    "/gamerule mobGriefing false",
+    "/gamerule randomTickSpeed 0",
+    "/gamerule doTileDrops false",
+    "/weather clear",
+    "/time set day",
+    "/tp @s 0 80 6 180 10",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/fill -13 74 -13 13 95 13 minecraft:air",
+    "/fill -13 74 -13 13 78 13 minecraft:stone",
+    "/fill -13 79 -13 13 79 13 minecraft:grass_block",
+    "/fill -13 80 -13 13 84 -13 minecraft:spruce_log",
+    "/fill -13 80 13 13 84 13 minecraft:spruce_log",
+    "/fill -13 80 -12 -13 84 12 minecraft:spruce_log",
+    "/fill 13 80 -12 13 84 12 minecraft:spruce_log",
+    "/fill -1 79 -5 1 79 -3 minecraft:oak_planks",
+    "/fill -2 80 -6 2 83 -6 minecraft:white_wool",
+    "/fill -2 80 -5 -2 82 -3 minecraft:white_wool",
+    "/fill 2 80 -5 2 82 -3 minecraft:white_wool",
+    "/fill -2 83 -5 2 83 -3 minecraft:white_wool",
+    "/setblock -4 79 -2 minecraft:cobblestone",
+    "/setblock -4 80 -2 minecraft:smoker[facing=south]",
+    "/setblock 4 79 -2 minecraft:cobblestone",
+    "/setblock 4 80 -2 minecraft:chest[facing=south]",
+    "/setblock 0 79 1 minecraft:cobblestone",
+    "/setblock 0 80 1 minecraft:air",
+    "/fill -12 80 -12 12 95 12 minecraft:air",
+    "/fill -13 79 -13 13 79 13 minecraft:grass_block",
+    "/fill -13 80 -13 13 84 -13 minecraft:spruce_log",
+    "/fill -13 80 13 13 84 13 minecraft:spruce_log",
+    "/fill -13 80 -12 -13 84 12 minecraft:spruce_log",
+    "/fill 13 80 -12 13 84 12 minecraft:spruce_log",
+    "/fill -1 79 -5 1 79 -3 minecraft:oak_planks",
+    "/fill -2 80 -6 2 83 -6 minecraft:white_wool",
+    "/fill -2 80 -5 -2 82 -3 minecraft:white_wool",
+    "/fill 2 80 -5 2 82 -3 minecraft:white_wool",
+    "/fill -2 83 -5 2 83 -3 minecraft:white_wool",
+    "/setblock -4 79 -2 minecraft:cobblestone",
+    "/setblock -4 80 -2 minecraft:smoker[facing=south]",
+    "/setblock 4 79 -2 minecraft:cobblestone",
+    "/setblock 4 80 -2 minecraft:chest[facing=south]",
+    "/setblock 0 79 1 minecraft:cobblestone",
+    "/setblock 0 80 1 minecraft:air",
+    "/gamerule doTileDrops true",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.0 minecraft:red_bed 1",
+    "/replaceitem entity @s hotbar.1 minecraft:torch 1",
+    "/replaceitem entity @s hotbar.2 minecraft:cod 1",
+    "/replaceitem entity @s hotbar.3 minecraft:coal 1",
+    "/replaceitem entity @s hotbar.4 minecraft:compass 1",
+    "/xp set @s 2 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/tp @s 0 80 6 180 10"
+  ],
+  "subtasks": [
+    {
+      "name": "place_red_bed_in_tent",
+      "text": "Place the red bed on the wooden sleeping pad inside the tent.",
+      "pre_roll_actions": [
+        {
+          "hotbar.1": 1
+        }
+      ],
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "voxel_count",
+            "target": "red_bed",
+            "landmark": "sleeping_pad",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock 0 80 -4 minecraft:red_bed[part=foot,facing=north,occupied=false]",
+        "/setblock 0 80 -5 minecraft:red_bed[part=head,facing=north,occupied=false]",
+        "/clear @s minecraft:red_bed 1",
+        "/tp @s 0 80 6 180 10",
+        "/tag @s add mcu_success_place_red_bed_in_tent"
+      ]
+    },
+    {
+      "name": "place_torch_at_camp_entrance",
+      "text": "Place a torch on the marked block at the campsite entrance.",
+      "pre_roll_actions": [
+        {
+          "hotbar.2": 1
+        }
+      ],
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "voxel_count",
+                "target": "torch",
+                "landmark": "entrance_marker",
+                "minimum": 1
+              },
+              {
+                "kind": "voxel_count",
+                "target": "wall_torch",
+                "landmark": "entrance_marker",
+                "minimum": 1
+              }
+            ]
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock 0 80 1 minecraft:torch",
+        "/clear @s minecraft:torch 1",
+        "/tp @s 0 80 6 180 10",
+        "/tag @s add mcu_success_place_torch_at_camp_entrance"
+      ]
+    },
+    {
+      "name": "cook_cod_in_smoker",
+      "text": "Cook the raw cod in the smoker.",
+      "pre_roll_actions": [
+        {
+          "hotbar.3": 1
+        }
+      ],
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "smoker_station"
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "cooked_cod",
+            "minimum": 1,
+            "latch": true
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:cod 1",
+        "/clear @s minecraft:coal 1",
+        "/give @s minecraft:cooked_cod 1",
+        "/setblock -4 80 -2 minecraft:smoker[facing=south]",
+        "/tp @s 0 80 6 180 10",
+        "/tag @s add mcu_success_cook_cod_in_smoker"
+      ]
+    },
+    {
+      "name": "store_compass_in_supply_chest",
+      "text": "Store the compass in the supply chest.",
+      "pre_roll_actions": [
+        {
+          "hotbar.5": 1
+        }
+      ],
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "chest_station"
+          },
+          {
+            "kind": "inventory_count",
+            "target": "compass",
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "kind": "action_count",
+            "action": "drop",
+            "minimum": 0,
+            "maximum": 0
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:compass 1",
+        "/data merge block 4 80 -2 {Items:[{Slot:0b,id:\"minecraft:compass\",Count:1b}]}",
+        "/tp @s 0 80 6 180 10",
+        "/tag @s add mcu_success_store_compass_in_supply_chest"
+      ]
+    }
+  ]
+}

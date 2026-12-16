@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "tasks": {
+    "ins_plan_causal_bake_and_place_cake": {
+      "sha256": "55400732c51606a5bc2b746ebf960f3b11593d1f18f57e769f02e01ca3d6a70b",
+      "relation_type": "causal",
+      "subtasks": 3
+    },
+    "ins_plan_causal_craft_armor_stand": {
+      "sha256": "61e6b1aab748eee7e3bd48ffccbfebb5118c9d69ad4cbb7cd59eb67ba7aa17b2",
+      "relation_type": "causal",
+      "subtasks": 5
+    },
+    "ins_plan_causal_craft_item_frame": {
+      "sha256": "cffc9abf3a814aa2a88985f7f6dc5811cd8e8c8026dfcb7dc6b6c9e1d99acd87",
+      "relation_type": "causal",
+      "subtasks": 3
+    },
+    "ins_plan_causal_forge_iron_sword_zombie": {
+      "sha256": "d62593ae5c349ed3f8266ab9ea58a89800910a377930d2862379a1596b1f5e14",
+      "relation_type": "causal",
+      "subtasks": 4
+    },
+    "ins_plan_causal_golden_sword_spider": {
+      "sha256": "342d80ff4a90620a76f8666c779db9348a95eca1277b5ae20b663a93a57378a9",
+      "relation_type": "causal",
+      "subtasks": 2
+    },
+    "ins_plan_causal_repair_nether_portal": {
+      "sha256": "5bf84d655b46e01f5a4c2f9cd96623edbe0456728e285c9dbfabd7bc5e127322",
+      "relation_type": "causal",
+      "subtasks": 3
+    },
+    "ins_plan_causal_shear_store": {
+      "sha256": "3a8d626a7e79f5138b4e9dc51db3d98a804aa2b72469025bece3b00db2a06a2a",
+      "relation_type": "causal",
+      "subtasks": 3
+    },
+    "ins_plan_test_0029": {
+      "sha256": "2247febdc3f2ac75f6a69a63faf8f745847bf74e4de99952ca6b6c5470de0b98",
+      "relation_type": "thematic",
+      "subtasks": 2
+    },
+    "ins_plan_test_0105": {
+      "sha256": "2399c914415edd733a64e03fec786b79eb4ca47cd54e52e0b7f9b0d8d337eb9f",
+      "relation_type": "thematic",
+      "subtasks": 2
+    },
+    "ins_plan_test_0184": {
+      "sha256": "dc1fec6d0a8d3cad42f38e50e88d243908dc874c6225a79b0c3ffb17f97418ab",
+      "relation_type": "causal",
+      "subtasks": 2
+    },
+    "ins_plan_test_0620": {
+      "sha256": "64881102e72bec518640e5f73501fde5a43f07a7fa0f20e83901b0718c7aab84",
+      "relation_type": "thematic",
+      "subtasks": 4
+    },
+    "ins_plan_test_0688": {
+      "sha256": "b92a11f05029817c4916c20e9d85bfc74d08a6adee9725a7d78d7bf6df1c898c",
+      "relation_type": "thematic",
+      "subtasks": 2
+    },
+    "ins_plan_test_0752": {
+      "sha256": "3517daa2355673dfa77efa939d88d0a6a04f626f87c9d7dc6460d51ed7cb6b88",
+      "relation_type": "thematic",
+      "subtasks": 2
+    },
+    "ins_plan_test_1549": {
+      "sha256": "b94493a2c3cf592289402b64f60d3b22ec2586b7909b25424fb75df4d223d512",
+      "relation_type": "causal",
+      "subtasks": 2
+    },
+    "ins_plan_test_2140": {
+      "sha256": "9be8187de1a484d24bff83cd98e5d8b04b6e22984a9febcbb318eeeda5defdd0",
+      "relation_type": "causal",
+      "subtasks": 2
+    },
+    "ins_plan_thematic_farm_chores": {
+      "sha256": "bd57d1a59ba80dc5ad19d747e69a77326acd24740e7ce7a557a96c4b683a7342",
+      "relation_type": "thematic",
+      "subtasks": 5
+    },
+    "ins_plan_thematic_prepare_campsite": {
+      "sha256": "63d3a2685d10d8c142f5a9a7f53a65baa4cacd1d71cf81ee53ca497ccd9a4415",
+      "relation_type": "thematic",
+      "subtasks": 4
+    },
+    "thematic_complete_this_house": {
+      "sha256": "b506ab9bb8a32e3627804ddaefe226a548cf6484a5edca46483eecf68618716b",
+      "relation_type": "thematic",
+      "subtasks": 6
+    },
+    "thematic_craft_mixed_toolkit": {
+      "sha256": "875e9ab411d378d224d4a4d8b6d54a7424c2046290894dbab1d7ac7043043927",
+      "relation_type": "thematic",
+      "subtasks": 3
+    },
+    "thematic_craft_wooden_toolkit": {
+      "sha256": "2479e55cee5e85b523f90861ae833ac34714a119db5c2ac5d7bc51bceadbffef",
+      "relation_type": "thematic",
+      "subtasks": 3
+    }
+  }
+}

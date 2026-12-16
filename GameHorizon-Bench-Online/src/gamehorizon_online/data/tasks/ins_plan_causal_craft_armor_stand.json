@@ -1,0 +1,335 @@
+{
+  "schema_version": 2,
+  "name": "ins_plan_causal_craft_armor_stand",
+  "level2_text": "Craft an armor stand from workshop materials.",
+  "relation_type": "causal",
+  "source": {
+    "dataset": "user_spec",
+    "derivation": "user_requested",
+    "compose_type": "causal",
+    "is_gui": true,
+    "k": 5,
+    "num_steps": 5,
+    "created_date": "2026-08-06"
+  },
+  "scene": {
+    "landmarks": {
+      "crafting_station": {
+        "min": [
+          -4.0,
+          -1.0,
+          -4.5
+        ],
+        "max": [
+          -0.75,
+          2.5,
+          -1.25
+        ]
+      },
+      "furnace_station": {
+        "min": [
+          0.75,
+          -1.0,
+          -4.5
+        ],
+        "max": [
+          4.0,
+          2.5,
+          -1.25
+        ]
+      },
+      "work_area": {
+        "min": [
+          -5.0,
+          -1.0,
+          -5.5
+        ],
+        "max": [
+          5.0,
+          3.5,
+          -1.0
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "oak_log",
+          "minimum": 16,
+          "maximum": 16
+        },
+        {
+          "kind": "inventory_count",
+          "target": "stone",
+          "minimum": 16,
+          "maximum": 16
+        },
+        {
+          "kind": "inventory_count",
+          "target": "coal",
+          "minimum": 16,
+          "maximum": 16
+        },
+        {
+          "kind": "inventory_count",
+          "target": "bread",
+          "minimum": 6,
+          "maximum": 6
+        },
+        {
+          "kind": "inventory_count",
+          "target": "oak_planks",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "inventory_count",
+          "target": "stick",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "inventory_count",
+          "target": "smooth_stone",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "inventory_count",
+          "target": "smooth_stone_slab",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "inventory_count",
+          "target": "armor_stand",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "equipped_item",
+          "target": "oak_log"
+        },
+        {
+          "kind": "voxel_count",
+          "target": "crafting_table",
+          "landmark": "work_area",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "furnace",
+          "landmark": "work_area",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "smoker",
+          "landmark": "work_area",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "chest",
+          "landmark": "work_area",
+          "minimum": 0,
+          "maximum": 0
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty peaceful",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/gamerule doMobSpawning false",
+    "/gamerule mobGriefing false",
+    "/gamerule randomTickSpeed 0",
+    "/gamerule doTileDrops false",
+    "/weather clear",
+    "/time set day",
+    "/tp @s 0 80 0 180 10",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/fill -13 74 -13 13 95 13 minecraft:air",
+    "/fill -13 74 -13 13 78 13 minecraft:stone",
+    "/fill -13 79 -13 13 79 13 minecraft:grass_block",
+    "/fill -6 79 -6 6 79 2 minecraft:oak_planks",
+    "/fill -6 80 -6 6 83 -6 minecraft:spruce_planks",
+    "/fill -6 80 -5 -6 83 2 minecraft:spruce_planks",
+    "/fill 6 80 -5 6 83 2 minecraft:spruce_planks",
+    "/fill -6 84 -6 6 84 2 minecraft:dark_oak_planks",
+    "/fill -1 82 -6 1 83 -6 minecraft:glass",
+    "/setblock -2 80 -3 minecraft:crafting_table",
+    "/setblock 2 80 -3 minecraft:furnace[facing=south]",
+    "/setblock -4 82 -5 minecraft:wall_torch[facing=south]",
+    "/setblock 4 82 -5 minecraft:wall_torch[facing=south]",
+    "/fill -13 80 -13 13 95 -13 minecraft:spruce_log",
+    "/fill -13 80 -12 -13 95 13 minecraft:spruce_log",
+    "/fill 13 80 -12 13 95 13 minecraft:spruce_log",
+    "/fill -12 80 13 12 95 13 minecraft:spruce_log",
+    "/gamerule doTileDrops true",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.0 minecraft:oak_log 16",
+    "/replaceitem entity @s hotbar.1 minecraft:stone 16",
+    "/replaceitem entity @s hotbar.2 minecraft:coal 16",
+    "/replaceitem entity @s hotbar.8 minecraft:bread 6",
+    "/xp set @s 2 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/effect give @s minecraft:night_vision 999999 0 true",
+    "/tp @s 0 80 0 180 10"
+  ],
+  "subtasks": [
+    {
+      "name": "craft_oak_planks_for_armor_stand",
+      "text": "Craft four oak planks from the oak log at the crafting table.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "crafting_station"
+          },
+          {
+            "kind": "event_delta",
+            "event": "craft_item",
+            "target": "oak_planks",
+            "minimum": 4
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "oak_planks",
+            "minimum": 4
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:oak_log 1",
+        "/give @s minecraft:oak_planks 16",
+        "/tag @s add mcu_success_craft_oak_planks_for_armor_stand"
+      ]
+    },
+    {
+      "name": "craft_sticks_for_armor_stand",
+      "text": "Craft eight sticks from the oak planks at the crafting table.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "crafting_station"
+          },
+          {
+            "kind": "event_delta",
+            "event": "craft_item",
+            "target": "stick",
+            "minimum": 8
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "stick",
+            "minimum": 8
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:oak_planks 4",
+        "/give @s minecraft:stick 16",
+        "/tag @s add mcu_success_craft_sticks_for_armor_stand"
+      ]
+    },
+    {
+      "name": "smelt_smooth_stone_for_armor_stand",
+      "text": "Smelt three stone blocks into smooth stone in the furnace.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "furnace_station"
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "smooth_stone",
+            "minimum": 3
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:stone 3",
+        "/clear @s minecraft:coal 1",
+        "/give @s minecraft:smooth_stone 16",
+        "/setblock 2 80 -3 minecraft:furnace[facing=south]",
+        "/tag @s add mcu_success_smelt_smooth_stone_for_armor_stand"
+      ]
+    },
+    {
+      "name": "craft_smooth_stone_slabs_for_armor_stand",
+      "text": "Craft six smooth stone slabs at the crafting table.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "crafting_station"
+          },
+          {
+            "kind": "event_delta",
+            "event": "craft_item",
+            "target": "smooth_stone_slab",
+            "minimum": 6
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "smooth_stone_slab",
+            "minimum": 6
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:smooth_stone 3",
+        "/give @s minecraft:smooth_stone_slab 16",
+        "/tag @s add mcu_success_craft_smooth_stone_slabs_for_armor_stand"
+      ]
+    },
+    {
+      "name": "craft_armor_stand_at_table",
+      "text": "Craft an armor stand from the sticks and a smooth stone slab at the crafting table.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "crafting_station"
+          },
+          {
+            "kind": "event_delta",
+            "event": "craft_item",
+            "target": "armor_stand",
+            "minimum": 1
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "armor_stand",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:stick 6",
+        "/clear @s minecraft:smooth_stone_slab 1",
+        "/give @s minecraft:armor_stand 1",
+        "/tag @s add mcu_success_craft_armor_stand_at_table"
+      ]
+    }
+  ]
+}

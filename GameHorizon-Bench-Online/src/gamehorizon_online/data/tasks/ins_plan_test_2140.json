@@ -1,0 +1,185 @@
+{
+  "schema_version": 2,
+  "name": "ins_plan_test_2140",
+  "level2_text": "Craft a wooden axe.",
+  "relation_type": "causal",
+  "source": {
+    "dataset": "ins-plan-local/test",
+    "id": "Player594-f153ac423f61-20211205-225118_scene_0000_g0_compose_2145_2",
+    "idx": 2140,
+    "episode_id": "Player594-f153ac423f61-20211205-225118_scene_0000",
+    "obs_frame": 2145,
+    "compose_type": "causal",
+    "is_gui": false,
+    "k": 2,
+    "num_steps": 2
+  },
+  "scene": {
+    "landmarks": {
+      "grove": {
+        "min": [
+          -8.5,
+          -1.5,
+          -10.5
+        ],
+        "max": [
+          8.5,
+          5.5,
+          -2.5
+        ]
+      },
+      "crafting_area": {
+        "min": [
+          -10.5,
+          -2.5,
+          -10.5
+        ],
+        "max": [
+          10.5,
+          3.5,
+          10.5
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "oak_log",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "inventory_count",
+          "target": "wooden_axe",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "inventory_count",
+          "target": "crafting_table",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "oak_log",
+          "landmark": "grove",
+          "minimum": 12
+        },
+        {
+          "kind": "voxel_count",
+          "target": "crafting_table",
+          "landmark": "crafting_area",
+          "minimum": 1,
+          "maximum": 1
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty peaceful",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/gamerule randomTickSpeed 0",
+    "/gamerule doTileDrops false",
+    "/weather clear",
+    "/time set day",
+    "/tp @s 0 80 0 180 15",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/fill -13 74 -13 13 95 13 minecraft:air",
+    "/fill -13 74 -13 13 78 13 minecraft:stone",
+    "/fill -13 79 -13 13 79 13 minecraft:grass_block",
+    "/setblock 2 80 -3 minecraft:crafting_table",
+    "/fill -4 80 -6 -4 83 -6 minecraft:oak_log",
+    "/fill -6 84 -8 -2 85 -4 minecraft:oak_leaves[persistent=true]",
+    "/fill -4 84 -6 -4 85 -6 minecraft:oak_log",
+    "/fill 4 80 -7 4 83 -7 minecraft:oak_log",
+    "/fill 2 84 -9 6 85 -5 minecraft:oak_leaves[persistent=true]",
+    "/fill 4 84 -7 4 85 -7 minecraft:oak_log",
+    "/fill 0 80 -10 0 83 -10 minecraft:oak_log",
+    "/fill -2 84 -12 2 85 -8 minecraft:oak_leaves[persistent=true]",
+    "/fill 0 84 -10 0 85 -10 minecraft:oak_log",
+    "/fill -13 80 -13 13 95 -13 minecraft:spruce_log",
+    "/fill -13 80 -12 -13 95 13 minecraft:spruce_log",
+    "/fill 13 80 -12 13 95 13 minecraft:spruce_log",
+    "/fill -12 80 13 12 95 13 minecraft:spruce_log",
+    "/gamerule doTileDrops true",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.1 minecraft:bread 6",
+    "/xp set @s 2 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/effect give @s minecraft:night_vision 999999 0 true",
+    "/tp @s 0 80 0 180 15"
+  ],
+  "subtasks": [
+    {
+      "name": "chop_trees_for_oak_logs",
+      "text": "Chop down trees and gather wood logs outside.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "event_delta",
+            "event": "mine_block",
+            "target": "oak_log",
+            "minimum": 3
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "oak_log",
+            "minimum": 3
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/fill -4 80 -6 -4 82 -6 minecraft:air",
+        "/give @s minecraft:oak_log 3",
+        "/tag @s add mcu_success_chop_trees_for_oak_logs"
+      ]
+    },
+    {
+      "name": "craft_wooden_axe_at_table",
+      "text": "Use the crafting table on the ground to craft a wooden axe, then retrieve it.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "voxel_count",
+            "target": "crafting_table",
+            "landmark": "crafting_area",
+            "minimum": 1
+          },
+          {
+            "kind": "event_delta",
+            "event": "craft_item",
+            "target": "wooden_axe",
+            "minimum": 1
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "wooden_axe",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock 2 80 -3 minecraft:crafting_table",
+        "/clear @s minecraft:crafting_table",
+        "/give @s minecraft:wooden_axe 1",
+        "/tag @s add mcu_success_craft_wooden_axe_at_table"
+      ]
+    }
+  ]
+}

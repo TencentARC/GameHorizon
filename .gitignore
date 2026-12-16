@@ -37,6 +37,6 @@ htmlcov/
 *.key
 
 # Local inputs, generated annotations and caches
-data/
+/data/
 outputs/
 .cache/

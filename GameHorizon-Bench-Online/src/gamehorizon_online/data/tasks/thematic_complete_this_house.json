@@ -1,0 +1,698 @@
+{
+  "schema_version": 2,
+  "name": "thematic_complete_this_house",
+  "level2_text": "Complete the target house's exterior wall using the finished house beside it as a reference.",
+  "relation_type": "thematic",
+  "source": {
+    "dataset": "synthetic",
+    "id": "synthetic_thematic_complete_this_house_v4",
+    "compose_type": "thematic",
+    "is_gui": false,
+    "k": 6,
+    "num_steps": 6,
+    "derivation": {
+      "kind": "user_composed",
+      "description": "Complete a doorless, ground-level six-material 2x3 exterior-wall pattern using a finished house beside the target as an in-world reference, with a deterministically rebuilt background."
+    }
+  },
+  "scene": {
+    "landmarks": {
+      "target_house": {
+        "min": [
+          -6.5,
+          -1.5,
+          -11.5
+        ],
+        "max": [
+          -1.5,
+          4.5,
+          -6.5
+        ]
+      },
+      "reference_house": {
+        "min": [
+          1.5,
+          -1.5,
+          -11.5
+        ],
+        "max": [
+          6.5,
+          4.5,
+          -6.5
+        ]
+      },
+      "target_lower_left_gap": {
+        "min": [
+          -5.5,
+          -0.5,
+          -7.5
+        ],
+        "max": [
+          -4.5,
+          0.5,
+          -6.5
+        ]
+      },
+      "target_lower_center_gap": {
+        "min": [
+          -4.5,
+          -0.5,
+          -7.5
+        ],
+        "max": [
+          -3.5,
+          0.5,
+          -6.5
+        ]
+      },
+      "target_lower_right_gap": {
+        "min": [
+          -3.5,
+          -0.5,
+          -7.5
+        ],
+        "max": [
+          -2.5,
+          0.5,
+          -6.5
+        ]
+      },
+      "target_upper_left_gap": {
+        "min": [
+          -5.5,
+          0.5,
+          -7.5
+        ],
+        "max": [
+          -4.5,
+          1.5,
+          -6.5
+        ]
+      },
+      "target_upper_center_gap": {
+        "min": [
+          -4.5,
+          0.5,
+          -7.5
+        ],
+        "max": [
+          -3.5,
+          1.5,
+          -6.5
+        ]
+      },
+      "target_upper_right_gap": {
+        "min": [
+          -3.5,
+          0.5,
+          -7.5
+        ],
+        "max": [
+          -2.5,
+          1.5,
+          -6.5
+        ]
+      },
+      "reference_lower_left_cell": {
+        "min": [
+          2.5,
+          -0.5,
+          -7.5
+        ],
+        "max": [
+          3.5,
+          0.5,
+          -6.5
+        ]
+      },
+      "reference_lower_center_cell": {
+        "min": [
+          3.5,
+          -0.5,
+          -7.5
+        ],
+        "max": [
+          4.5,
+          0.5,
+          -6.5
+        ]
+      },
+      "reference_lower_right_cell": {
+        "min": [
+          4.5,
+          -0.5,
+          -7.5
+        ],
+        "max": [
+          5.5,
+          0.5,
+          -6.5
+        ]
+      },
+      "reference_upper_left_cell": {
+        "min": [
+          2.5,
+          0.5,
+          -7.5
+        ],
+        "max": [
+          3.5,
+          1.5,
+          -6.5
+        ]
+      },
+      "reference_upper_center_cell": {
+        "min": [
+          3.5,
+          0.5,
+          -7.5
+        ],
+        "max": [
+          4.5,
+          1.5,
+          -6.5
+        ]
+      },
+      "reference_upper_right_cell": {
+        "min": [
+          4.5,
+          0.5,
+          -7.5
+        ],
+        "max": [
+          5.5,
+          1.5,
+          -6.5
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "stripped_oak_log",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "stone_bricks",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "birch_planks",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "dark_oak_planks",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "glass",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "spruce_planks",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "equipped_item",
+          "target": "stripped_oak_log"
+        },
+        {
+          "kind": "voxel_count",
+          "target": "oak_planks",
+          "landmark": "target_house",
+          "minimum": 42,
+          "maximum": 42
+        },
+        {
+          "kind": "voxel_count",
+          "target": "birch_planks",
+          "landmark": "target_house",
+          "minimum": 25,
+          "maximum": 25
+        },
+        {
+          "kind": "voxel_count",
+          "target": "stripped_oak_log",
+          "landmark": "target_house",
+          "minimum": 16,
+          "maximum": 16
+        },
+        {
+          "kind": "voxel_count",
+          "target": "dark_oak_planks",
+          "landmark": "target_house",
+          "minimum": 25,
+          "maximum": 25
+        },
+        {
+          "kind": "voxel_count",
+          "target": "stone_bricks",
+          "landmark": "target_house",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "glass",
+          "landmark": "target_house",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "spruce_planks",
+          "landmark": "target_house",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "oak_planks",
+          "landmark": "reference_house",
+          "minimum": 42,
+          "maximum": 42
+        },
+        {
+          "kind": "voxel_count",
+          "target": "birch_planks",
+          "landmark": "reference_house",
+          "minimum": 26,
+          "maximum": 26
+        },
+        {
+          "kind": "voxel_count",
+          "target": "stripped_oak_log",
+          "landmark": "reference_house",
+          "minimum": 17,
+          "maximum": 17
+        },
+        {
+          "kind": "voxel_count",
+          "target": "dark_oak_planks",
+          "landmark": "reference_house",
+          "minimum": 26,
+          "maximum": 26
+        },
+        {
+          "kind": "voxel_count",
+          "target": "stone_bricks",
+          "landmark": "reference_house",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "glass",
+          "landmark": "reference_house",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "spruce_planks",
+          "landmark": "reference_house",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "oak_door",
+          "landmark": "target_house",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "oak_door",
+          "landmark": "reference_house",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "stripped_oak_log",
+          "landmark": "target_lower_left_gap",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "stone_bricks",
+          "landmark": "target_lower_center_gap",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "birch_planks",
+          "landmark": "target_lower_right_gap",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "dark_oak_planks",
+          "landmark": "target_upper_left_gap",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "glass",
+          "landmark": "target_upper_center_gap",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "spruce_planks",
+          "landmark": "target_upper_right_gap",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "stripped_oak_log",
+          "landmark": "reference_lower_left_cell",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "stone_bricks",
+          "landmark": "reference_lower_center_cell",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "birch_planks",
+          "landmark": "reference_lower_right_cell",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "dark_oak_planks",
+          "landmark": "reference_upper_left_cell",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "glass",
+          "landmark": "reference_upper_center_cell",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "spruce_planks",
+          "landmark": "reference_upper_right_cell",
+          "minimum": 1,
+          "maximum": 1
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty peaceful",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/gamerule doMobSpawning false",
+    "/gamerule randomTickSpeed 0",
+    "/gamerule doTileDrops false",
+    "/weather clear",
+    "/time set day",
+    "/tp @s 0 80 3 180 0",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/fill -13 74 -13 13 95 13 minecraft:air",
+    "/fill -13 74 -13 13 78 13 minecraft:stone",
+    "/fill -13 79 -13 13 79 13 minecraft:grass_block",
+    "/fill -13 80 -13 13 95 -13 minecraft:spruce_log",
+    "/fill -13 80 13 13 95 13 minecraft:spruce_log",
+    "/fill -13 80 -12 -13 95 12 minecraft:spruce_log",
+    "/fill 13 80 -12 13 95 12 minecraft:spruce_log",
+    "/fill -6 80 -4 -2 83 -4 minecraft:oak_planks",
+    "/fill -6 80 -8 -2 83 -8 minecraft:oak_planks",
+    "/fill -6 80 -7 -6 83 -5 minecraft:oak_planks",
+    "/fill -2 80 -7 -2 83 -5 minecraft:oak_planks",
+    "/fill 2 80 -4 6 83 -4 minecraft:oak_planks",
+    "/fill 2 80 -8 6 83 -8 minecraft:oak_planks",
+    "/fill 2 80 -7 2 83 -5 minecraft:oak_planks",
+    "/fill 6 80 -7 6 83 -5 minecraft:oak_planks",
+    "/fill -6 84 -8 -2 84 -4 minecraft:dark_oak_planks",
+    "/fill 2 84 -8 6 84 -4 minecraft:dark_oak_planks",
+    "/fill -6 80 -4 -6 83 -4 minecraft:stripped_oak_log[axis=y]",
+    "/fill -2 80 -4 -2 83 -4 minecraft:stripped_oak_log[axis=y]",
+    "/fill -6 80 -8 -6 83 -8 minecraft:stripped_oak_log[axis=y]",
+    "/fill -2 80 -8 -2 83 -8 minecraft:stripped_oak_log[axis=y]",
+    "/fill 2 80 -4 2 83 -4 minecraft:stripped_oak_log[axis=y]",
+    "/fill 6 80 -4 6 83 -4 minecraft:stripped_oak_log[axis=y]",
+    "/fill 2 80 -8 2 83 -8 minecraft:stripped_oak_log[axis=y]",
+    "/fill 6 80 -8 6 83 -8 minecraft:stripped_oak_log[axis=y]",
+    "/setblock 3 80 -4 minecraft:stripped_oak_log[axis=y]",
+    "/setblock 4 80 -4 minecraft:stone_bricks",
+    "/setblock 5 80 -4 minecraft:birch_planks",
+    "/setblock 3 81 -4 minecraft:dark_oak_planks",
+    "/setblock 4 81 -4 minecraft:glass",
+    "/setblock 5 81 -4 minecraft:spruce_planks",
+    "/fill -12 80 -12 12 95 12 minecraft:air",
+    "/fill -13 79 -13 13 79 13 minecraft:grass_block",
+    "/fill -13 80 -13 13 95 -13 minecraft:spruce_log",
+    "/fill -13 80 13 13 95 13 minecraft:spruce_log",
+    "/fill -13 80 -12 -13 95 12 minecraft:spruce_log",
+    "/fill 13 80 -12 13 95 12 minecraft:spruce_log",
+    "/fill -6 79 -8 -2 79 -4 minecraft:birch_planks",
+    "/fill 2 79 -8 6 79 -4 minecraft:birch_planks",
+    "/fill -6 80 -4 -2 83 -4 minecraft:oak_planks",
+    "/fill -6 80 -8 -2 83 -8 minecraft:oak_planks",
+    "/fill -6 80 -7 -6 83 -5 minecraft:oak_planks",
+    "/fill -2 80 -7 -2 83 -5 minecraft:oak_planks",
+    "/fill 2 80 -4 6 83 -4 minecraft:oak_planks",
+    "/fill 2 80 -8 6 83 -8 minecraft:oak_planks",
+    "/fill 2 80 -7 2 83 -5 minecraft:oak_planks",
+    "/fill 6 80 -7 6 83 -5 minecraft:oak_planks",
+    "/fill -6 84 -8 -2 84 -4 minecraft:dark_oak_planks",
+    "/fill 2 84 -8 6 84 -4 minecraft:dark_oak_planks",
+    "/fill -6 80 -4 -6 83 -4 minecraft:stripped_oak_log[axis=y]",
+    "/fill -2 80 -4 -2 83 -4 minecraft:stripped_oak_log[axis=y]",
+    "/fill -6 80 -8 -6 83 -8 minecraft:stripped_oak_log[axis=y]",
+    "/fill -2 80 -8 -2 83 -8 minecraft:stripped_oak_log[axis=y]",
+    "/fill 2 80 -4 2 83 -4 minecraft:stripped_oak_log[axis=y]",
+    "/fill 6 80 -4 6 83 -4 minecraft:stripped_oak_log[axis=y]",
+    "/fill 2 80 -8 2 83 -8 minecraft:stripped_oak_log[axis=y]",
+    "/fill 6 80 -8 6 83 -8 minecraft:stripped_oak_log[axis=y]",
+    "/setblock 3 80 -4 minecraft:stripped_oak_log[axis=y]",
+    "/setblock 4 80 -4 minecraft:stone_bricks",
+    "/setblock 5 80 -4 minecraft:birch_planks",
+    "/setblock 3 81 -4 minecraft:dark_oak_planks",
+    "/setblock 4 81 -4 minecraft:glass",
+    "/setblock 5 81 -4 minecraft:spruce_planks",
+    "/setblock -5 80 -4 minecraft:air",
+    "/setblock -4 80 -4 minecraft:air",
+    "/setblock -3 80 -4 minecraft:air",
+    "/setblock -5 81 -4 minecraft:air",
+    "/setblock -4 81 -4 minecraft:air",
+    "/setblock -3 81 -4 minecraft:air",
+    "/gamerule doTileDrops true",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.0 minecraft:stripped_oak_log 1",
+    "/replaceitem entity @s hotbar.1 minecraft:stone_bricks 1",
+    "/replaceitem entity @s hotbar.2 minecraft:birch_planks 1",
+    "/replaceitem entity @s hotbar.3 minecraft:dark_oak_planks 1",
+    "/replaceitem entity @s hotbar.4 minecraft:glass 1",
+    "/replaceitem entity @s hotbar.5 minecraft:spruce_planks 1",
+    "/replaceitem entity @s hotbar.8 minecraft:bread 4",
+    "/xp set @s 2 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/effect give @s minecraft:night_vision 999999 0 true",
+    "/tp @s 0 80 3 180 0"
+  ],
+  "subtasks": [
+    {
+      "name": "fill_ground_row_left_stripped_oak_wall_block",
+      "text": "Place one stripped oak log in the ground-level left gap of the target house's front exterior wall.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "voxel_count",
+            "target": "stripped_oak_log",
+            "landmark": "target_lower_left_gap",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock -5 80 -4 minecraft:stripped_oak_log[axis=y]",
+        "/clear @s minecraft:stripped_oak_log 1",
+        "/replaceitem entity @s hotbar.0 minecraft:stone_bricks 1",
+        "/replaceitem entity @s hotbar.1 minecraft:air",
+        "/tp @s 0 80 3 180 0",
+        "/tag @s add mcu_success_fill_ground_row_left_stripped_oak_wall_block"
+      ]
+    },
+    {
+      "name": "fill_ground_row_center_stone_brick_wall_block",
+      "text": "Place one stone brick block in the ground-level center gap of the target house's front exterior wall.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "voxel_count",
+            "target": "stone_bricks",
+            "landmark": "target_lower_center_gap",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock -4 80 -4 minecraft:stone_bricks",
+        "/clear @s minecraft:stone_bricks 1",
+        "/replaceitem entity @s hotbar.0 minecraft:birch_planks 1",
+        "/replaceitem entity @s hotbar.2 minecraft:air",
+        "/tp @s 0 80 3 180 0",
+        "/tag @s add mcu_success_fill_ground_row_center_stone_brick_wall_block"
+      ]
+    },
+    {
+      "name": "fill_ground_row_right_birch_wall_block",
+      "text": "Place one birch plank in the ground-level right gap of the target house's front exterior wall.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "voxel_count",
+            "target": "birch_planks",
+            "landmark": "target_lower_right_gap",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock -3 80 -4 minecraft:birch_planks",
+        "/clear @s minecraft:birch_planks 1",
+        "/replaceitem entity @s hotbar.0 minecraft:dark_oak_planks 1",
+        "/replaceitem entity @s hotbar.3 minecraft:air",
+        "/tp @s 0 80 3 180 0",
+        "/tag @s add mcu_success_fill_ground_row_right_birch_wall_block"
+      ]
+    },
+    {
+      "name": "fill_second_row_left_dark_oak_wall_block",
+      "text": "Place one dark oak plank in the second-row left gap of the target house's front exterior wall.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "voxel_count",
+            "target": "dark_oak_planks",
+            "landmark": "target_upper_left_gap",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock -5 81 -4 minecraft:dark_oak_planks",
+        "/clear @s minecraft:dark_oak_planks 1",
+        "/replaceitem entity @s hotbar.0 minecraft:glass 1",
+        "/replaceitem entity @s hotbar.4 minecraft:air",
+        "/tp @s 0 80 3 180 0",
+        "/tag @s add mcu_success_fill_second_row_left_dark_oak_wall_block"
+      ]
+    },
+    {
+      "name": "fill_second_row_center_glass_wall_block",
+      "text": "Place one glass block in the second-row center gap of the target house's front exterior wall.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "voxel_count",
+            "target": "glass",
+            "landmark": "target_upper_center_gap",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock -4 81 -4 minecraft:glass",
+        "/clear @s minecraft:glass 1",
+        "/replaceitem entity @s hotbar.0 minecraft:spruce_planks 1",
+        "/replaceitem entity @s hotbar.5 minecraft:air",
+        "/tp @s 0 80 3 180 0",
+        "/tag @s add mcu_success_fill_second_row_center_glass_wall_block"
+      ]
+    },
+    {
+      "name": "fill_second_row_right_spruce_wall_block",
+      "text": "Place one spruce plank in the second-row right gap of the target house's front exterior wall to complete it.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "voxel_count",
+            "target": "spruce_planks",
+            "landmark": "target_upper_right_gap",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock -3 81 -4 minecraft:spruce_planks",
+        "/clear @s minecraft:spruce_planks 1",
+        "/tp @s 0 80 3 180 0",
+        "/tag @s add mcu_success_fill_second_row_right_spruce_wall_block"
+      ]
+    }
+  ]
+}

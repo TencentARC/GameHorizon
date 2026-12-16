@@ -1,0 +1,153 @@
+{
+  "schema_version": 2,
+  "name": "ins_plan_test_0184",
+  "level2_text": "Collect lava using a bucket.",
+  "relation_type": "causal",
+  "source": {
+    "dataset": "ins-plan-local/test",
+    "id": "pokey-cyan-spitz-f153ac423f61-20211226-102310_scene_0000_g1_compose_5088_2",
+    "idx": 184,
+    "episode_id": "pokey-cyan-spitz-f153ac423f61-20211226-102310_scene_0000",
+    "obs_frame": 5088,
+    "compose_type": "causal",
+    "is_gui": false,
+    "k": 2,
+    "num_steps": 2
+  },
+  "scene": {
+    "landmarks": {
+      "lava_pool": {
+        "min": [
+          -12.0,
+          -3.0,
+          -12.0
+        ],
+        "max": [
+          12.0,
+          6.0,
+          12.0
+        ]
+      },
+      "obsidian_edge": {
+        "min": [
+          -12.0,
+          -3.0,
+          -12.0
+        ],
+        "max": [
+          12.0,
+          6.0,
+          12.0
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "bucket",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "water_bucket",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "lava_bucket",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "equipped_item",
+          "target": "iron_sword"
+        },
+        {
+          "kind": "voxel_count",
+          "target": "lava",
+          "landmark": "lava_pool",
+          "minimum": 6
+        },
+        {
+          "kind": "voxel_count",
+          "target": "obsidian",
+          "landmark": "obsidian_edge",
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty peaceful",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/weather clear",
+    "/time set day",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/fill ~-13 ~-3 ~-13 ~13 ~7 ~13 minecraft:stone",
+    "/fill ~-4 ~ ~-2 ~4 ~2 ~6 minecraft:air",
+    "/fill ~-1 ~-1 ~2 ~2 ~-1 ~4 minecraft:lava",
+    "/fill ~-2 ~-1 ~2 ~-2 ~-1 ~4 minecraft:obsidian",
+    "/setblock ~-4 ~1 ~2 minecraft:wall_torch[facing=east]",
+    "/setblock ~4 ~1 ~4 minecraft:wall_torch[facing=west]",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.0 minecraft:iron_sword 1",
+    "/replaceitem entity @s hotbar.1 minecraft:bucket 1",
+    "/replaceitem entity @s hotbar.2 minecraft:water_bucket 1",
+    "/replaceitem entity @s hotbar.3 minecraft:iron_pickaxe 1",
+    "/xp set @s 3 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/tp @s ~ ~ ~ 0 25"
+  ],
+  "subtasks": [
+    {
+      "name": "select_bucket_from_hotbar",
+      "text": "Select the bucket from your hotbar.",
+      "objective": {
+        "kind": "equipped_item",
+        "target": "bucket"
+      },
+      "success_state_commands": [
+        "/tag @s add mcu_success_select_bucket_from_hotbar"
+      ]
+    },
+    {
+      "name": "scoop_lava_with_empty_bucket",
+      "text": "Scoop up lava from the pool using the empty bucket.",
+      "pre_roll_actions": [
+        {
+          "hotbar.2": 1
+        }
+      ],
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "lava_bucket",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock ~0 ~-1 ~2 minecraft:stone",
+        "/clear @s minecraft:bucket",
+        "/give @s minecraft:lava_bucket 1",
+        "/tag @s add mcu_success_scoop_lava_with_empty_bucket"
+      ]
+    }
+  ]
+}

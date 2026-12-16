@@ -1,0 +1,193 @@
+{
+  "schema_version": 2,
+  "name": "ins_plan_causal_golden_sword_spider",
+  "level2_text": "Select the golden sword and use it to kill the spider.",
+  "relation_type": "causal",
+  "source": {
+    "dataset": "user_spec",
+    "derivation": "user_requested",
+    "compose_type": "causal",
+    "is_gui": false,
+    "k": 2,
+    "num_steps": 2,
+    "created_date": "2026-08-06"
+  },
+  "scene": {
+    "landmarks": {
+      "combat_arena": {
+        "min": [
+          -8.5,
+          -1.5,
+          -11.5
+        ],
+        "max": [
+          8.5,
+          2.5,
+          3.5
+        ]
+      },
+      "spawn_probes": {
+        "min": [
+          8.5,
+          -1.5,
+          8.5
+        ],
+        "max": [
+          12.5,
+          -0.5,
+          9.5
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "iron_sword",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "stone_sword",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "golden_sword",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "diamond_sword",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "equipped_item",
+          "target": "iron_sword"
+        },
+        {
+          "kind": "voxel_count",
+          "target": "smooth_stone",
+          "landmark": "combat_arena",
+          "minimum": 200
+        },
+        {
+          "kind": "voxel_count",
+          "target": "gold_block",
+          "landmark": "spawn_probes",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "iron_block",
+          "landmark": "spawn_probes",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "emerald_block",
+          "landmark": "spawn_probes",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "lapis_block",
+          "landmark": "spawn_probes",
+          "minimum": 1,
+          "maximum": 1
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty normal",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/gamerule doMobSpawning false",
+    "/gamerule mobGriefing false",
+    "/gamerule randomTickSpeed 0",
+    "/gamerule doTileDrops false",
+    "/weather clear",
+    "/time set midnight",
+    "/tp @s 0 80 0 180 8",
+    "/kill @e[type=minecraft:spider,distance=..32]",
+    "/kill @e[type=minecraft:cow,distance=..32]",
+    "/kill @e[type=minecraft:sheep,distance=..32]",
+    "/kill @e[type=minecraft:pig,distance=..32]",
+    "/kill @e[type=minecraft:item,distance=..32]",
+    "/fill -13 74 -13 13 95 13 minecraft:air",
+    "/fill -13 74 -13 13 78 13 minecraft:stone",
+    "/fill -13 79 -13 13 79 13 minecraft:grass_block",
+    "/fill -8 79 -11 8 79 3 minecraft:smooth_stone",
+    "/fill -8 80 -11 8 82 -11 minecraft:stone_bricks",
+    "/fill -8 80 -10 -8 82 3 minecraft:stone_bricks",
+    "/fill 8 80 -10 8 82 3 minecraft:stone_bricks",
+    "/setblock -5 81 -10 minecraft:wall_torch[facing=south]",
+    "/setblock 5 81 -10 minecraft:wall_torch[facing=south]",
+    "/summon minecraft:spider 0 80 -5 {Tags:[\"mcu_task_golden_spider\"],PersistenceRequired:1b,NoAI:1b}",
+    "/summon minecraft:cow -4 80 -5 {Tags:[\"mcu_distractor_golden_cow\"],PersistenceRequired:1b,NoAI:1b}",
+    "/summon minecraft:sheep 4 80 -5 {Tags:[\"mcu_distractor_golden_sheep\"],PersistenceRequired:1b,NoAI:1b,Color:0b}",
+    "/summon minecraft:pig -3 80 -8 {Tags:[\"mcu_distractor_golden_pig\"],PersistenceRequired:1b,NoAI:1b}",
+    "/execute if entity @e[type=minecraft:spider,tag=mcu_task_golden_spider,limit=1] run setblock 9 79 9 minecraft:gold_block",
+    "/execute if entity @e[type=minecraft:cow,tag=mcu_distractor_golden_cow,limit=1] run setblock 10 79 9 minecraft:iron_block",
+    "/execute if entity @e[type=minecraft:sheep,tag=mcu_distractor_golden_sheep,limit=1] run setblock 11 79 9 minecraft:emerald_block",
+    "/execute if entity @e[type=minecraft:pig,tag=mcu_distractor_golden_pig,limit=1] run setblock 12 79 9 minecraft:lapis_block",
+    "/gamerule doTileDrops true",
+    "/kill @e[type=minecraft:item,distance=..32]",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.0 minecraft:iron_sword 1",
+    "/replaceitem entity @s hotbar.1 minecraft:stone_sword 1",
+    "/replaceitem entity @s hotbar.2 minecraft:golden_sword 1",
+    "/replaceitem entity @s hotbar.3 minecraft:diamond_sword 1",
+    "/xp set @s 2 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/effect give @s minecraft:night_vision 999999 0 true",
+    "/tp @s 0 80 0 180 8"
+  ],
+  "subtasks": [
+    {
+      "name": "select_golden_sword_from_hotbar",
+      "text": "Select the golden sword from your hotbar.",
+      "objective": {
+        "kind": "equipped_item",
+        "target": "golden_sword"
+      },
+      "success_state_commands": [
+        "/tag @s add mcu_success_select_golden_sword_from_hotbar"
+      ]
+    },
+    {
+      "name": "kill_spider_with_golden_sword",
+      "text": "Kill the spider using the golden sword.",
+      "pre_roll_actions": [
+        {
+          "hotbar.3": 1
+        }
+      ],
+      "objective": {
+        "kind": "event_delta_while_equipped",
+        "event": "kill_entity",
+        "target": "spider",
+        "equipped_item": "golden_sword",
+        "minimum": 1
+      },
+      "success_state_commands": [
+        "/kill @e[type=minecraft:spider,tag=mcu_task_golden_spider]",
+        "/kill @e[type=minecraft:item,distance=..32]",
+        "/tag @s add mcu_success_kill_spider_with_golden_sword"
+      ]
+    }
+  ]
+}

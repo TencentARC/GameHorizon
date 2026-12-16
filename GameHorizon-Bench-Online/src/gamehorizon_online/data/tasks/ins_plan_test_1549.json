@@ -1,0 +1,165 @@
+{
+  "schema_version": 2,
+  "name": "ins_plan_test_1549",
+  "level2_text": "Repair the gap in the animal pen.",
+  "relation_type": "causal",
+  "source": {
+    "dataset": "ins-plan-local/test",
+    "id": "Player143-3f05ba7a973d-20211214-223716_scene_0000_g1_compose_4498_2",
+    "idx": 1549,
+    "episode_id": "Player143-3f05ba7a973d-20211214-223716_scene_0000",
+    "obs_frame": 4498,
+    "compose_type": "causal",
+    "is_gui": true,
+    "k": 2,
+    "num_steps": 2
+  },
+  "scene": {
+    "landmarks": {
+      "pen_area": {
+        "min": [
+          -6.5,
+          -1.0,
+          -11.5
+        ],
+        "max": [
+          6.5,
+          2.5,
+          1.5
+        ]
+      },
+      "repair_gap": {
+        "min": [
+          -0.5,
+          -0.5,
+          -3.5
+        ],
+        "max": [
+          0.5,
+          1.5,
+          -2.5
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "oak_planks",
+          "minimum": 8,
+          "maximum": 8
+        },
+        {
+          "kind": "inventory_count",
+          "target": "oak_fence",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "dirt",
+          "minimum": 8,
+          "maximum": 8
+        },
+        {
+          "kind": "equipped_item",
+          "target": "bread"
+        },
+        {
+          "kind": "voxel_count",
+          "target": "oak_fence",
+          "landmark": "pen_area",
+          "minimum": 30
+        },
+        {
+          "kind": "voxel_count",
+          "target": "oak_fence",
+          "landmark": "repair_gap",
+          "minimum": 0,
+          "maximum": 0
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty peaceful",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/gamerule doMobSpawning false",
+    "/gamerule randomTickSpeed 0",
+    "/gamerule doTileDrops false",
+    "/weather clear",
+    "/time set day",
+    "/tp @s 0 80 0 180 10",
+    "/kill @e[type=minecraft:sheep,tag=mcu_pen_sheep]",
+    "/kill @e[type=minecraft:cow,tag=mcu_pen_cow]",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/fill -13 74 -13 13 95 13 minecraft:air",
+    "/fill -13 74 -13 13 78 13 minecraft:stone",
+    "/fill -13 79 -13 13 79 13 minecraft:grass_block",
+    "/fill -5 80 -11 5 80 -11 minecraft:oak_fence",
+    "/fill -5 80 -10 -5 80 -3 minecraft:oak_fence",
+    "/fill 5 80 -10 5 80 -3 minecraft:oak_fence",
+    "/fill -5 80 -3 -1 80 -3 minecraft:oak_fence",
+    "/fill 1 80 -3 5 80 -3 minecraft:oak_fence",
+    "/setblock -3 80 -9 minecraft:hay_block",
+    "/setblock 3 80 -9 minecraft:hay_block",
+    "/summon minecraft:sheep -2 80 -7 {Tags:[\"mcu_pen_sheep\"],PersistenceRequired:1b,NoAI:1b}",
+    "/summon minecraft:cow 2 80 -7 {Tags:[\"mcu_pen_cow\"],PersistenceRequired:1b,NoAI:1b}",
+    "/gamerule doTileDrops true",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.0 minecraft:bread 6",
+    "/replaceitem entity @s hotbar.2 minecraft:oak_planks 8",
+    "/replaceitem entity @s hotbar.4 minecraft:oak_fence 1",
+    "/replaceitem entity @s hotbar.6 minecraft:dirt 8",
+    "/xp set @s 2 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/tp @s 0 80 0 180 10"
+  ],
+  "subtasks": [
+    {
+      "name": "select_oak_fence_from_hotbar",
+      "text": "Select the oak fence from your hotbar.",
+      "objective": {
+        "kind": "equipped_item",
+        "target": "oak_fence"
+      },
+      "success_state_commands": [
+        "/replaceitem entity @s hotbar.0 minecraft:oak_fence 1",
+        "/replaceitem entity @s hotbar.4 minecraft:air",
+        "/tag @s add mcu_success_select_oak_fence_from_hotbar"
+      ]
+    },
+    {
+      "name": "close_animal_pen_gap",
+      "text": "Place the oak fence to close the gap in the pen.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "voxel_count",
+            "target": "oak_fence",
+            "landmark": "repair_gap",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock 0 80 -3 minecraft:oak_fence",
+        "/clear @s minecraft:oak_fence",
+        "/tag @s add mcu_success_close_animal_pen_gap"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "schema_version": 2,
+  "name": "ins_plan_test_0688",
+  "level2_text": "Process building materials and food at the shelter.",
+  "relation_type": "thematic",
+  "source": {
+    "dataset": "ins-plan-local/test",
+    "id": "jumpy-denim-lion-fc0d6fe7fd8d-20211229-001629_scene_0000_g1_compose_4281_2",
+    "idx": 688,
+    "episode_id": "jumpy-denim-lion-fc0d6fe7fd8d-20211229-001629_scene_0000",
+    "obs_frame": 4281,
+    "compose_type": "thematic",
+    "is_gui": true,
+    "k": 2,
+    "num_steps": 2,
+    "derivation": {
+      "kind": "split_combined_level1_into_atomic_gui_tasks",
+      "original_level1": "Smelt cobblestone in the furnace and cook raw mutton in the smoker.",
+      "excluded_original_level1": "Craft chests using the crafting table."
+    }
+  },
+  "scene": {
+    "landmarks": {
+      "furnace_station": {
+        "min": [
+          -4.0,
+          -1.0,
+          -4.5
+        ],
+        "max": [
+          -0.75,
+          2.5,
+          -1.25
+        ]
+      },
+      "smoker_station": {
+        "min": [
+          0.75,
+          -1.0,
+          -4.5
+        ],
+        "max": [
+          4.0,
+          2.5,
+          -1.25
+        ]
+      },
+      "work_area": {
+        "min": [
+          -5.0,
+          -1.0,
+          -5.5
+        ],
+        "max": [
+          5.0,
+          3.5,
+          -1.0
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "cobblestone",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "mutton",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "coal",
+          "minimum": 2,
+          "maximum": 2
+        },
+        {
+          "kind": "inventory_count",
+          "target": "stone",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "inventory_count",
+          "target": "cooked_mutton",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "equipped_item",
+          "target": "cobblestone"
+        },
+        {
+          "kind": "voxel_count",
+          "target": "furnace",
+          "landmark": "work_area",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "smoker",
+          "landmark": "work_area",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "crafting_table",
+          "landmark": "work_area",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "chest",
+          "landmark": "work_area",
+          "minimum": 0,
+          "maximum": 0
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty peaceful",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/gamerule randomTickSpeed 0",
+    "/gamerule doTileDrops false",
+    "/weather clear",
+    "/time set day",
+    "/tp @s 0 80 0 180 10",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/fill -13 74 -13 13 95 13 minecraft:air",
+    "/fill -13 74 -13 13 78 13 minecraft:stone",
+    "/fill -13 79 -13 13 79 13 minecraft:grass_block",
+    "/fill -6 79 -6 6 79 2 minecraft:oak_planks",
+    "/fill -6 80 -6 6 83 -6 minecraft:spruce_planks",
+    "/fill -6 80 -5 -6 83 2 minecraft:spruce_planks",
+    "/fill 6 80 -5 6 83 2 minecraft:spruce_planks",
+    "/fill -6 84 -6 6 84 2 minecraft:dark_oak_planks",
+    "/setblock -2 80 -3 minecraft:furnace[facing=south]",
+    "/setblock 2 80 -3 minecraft:smoker[facing=south]",
+    "/setblock -4 82 -5 minecraft:wall_torch[facing=south]",
+    "/setblock 4 82 -5 minecraft:wall_torch[facing=south]",
+    "/fill -13 80 -13 13 95 -13 minecraft:spruce_log",
+    "/fill -13 80 -12 -13 95 13 minecraft:spruce_log",
+    "/fill 13 80 -12 13 95 13 minecraft:spruce_log",
+    "/fill -12 80 13 12 95 13 minecraft:spruce_log",
+    "/gamerule doTileDrops true",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.0 minecraft:cobblestone 1",
+    "/replaceitem entity @s hotbar.1 minecraft:mutton 1",
+    "/replaceitem entity @s hotbar.2 minecraft:coal 2",
+    "/replaceitem entity @s hotbar.8 minecraft:bread 6",
+    "/xp set @s 2 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/effect give @s minecraft:night_vision 999999 0 true",
+    "/tp @s 0 80 0 180 10"
+  ],
+  "subtasks": [
+    {
+      "name": "smelt_cobblestone_in_furnace_0688",
+      "text": "Smelt cobblestone in the furnace.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "furnace_station"
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "stone",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:cobblestone 1",
+        "/clear @s minecraft:coal 1",
+        "/give @s minecraft:stone 1",
+        "/setblock -2 80 -3 minecraft:furnace[facing=south]",
+        "/tp @s 0 80 0 180 10",
+        "/tag @s add mcu_success_smelt_cobblestone_in_furnace_0688"
+      ]
+    },
+    {
+      "name": "cook_mutton_in_smoker_0688",
+      "text": "Cook raw mutton in the smoker.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "smoker_station"
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "cooked_mutton",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:mutton 1",
+        "/clear @s minecraft:coal 1",
+        "/give @s minecraft:cooked_mutton 1",
+        "/setblock 2 80 -3 minecraft:smoker[facing=south]",
+        "/tag @s add mcu_success_cook_mutton_in_smoker_0688"
+      ]
+    }
+  ]
+}

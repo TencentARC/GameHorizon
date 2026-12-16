@@ -1,0 +1,258 @@
+{
+  "schema_version": 2,
+  "name": "thematic_craft_mixed_toolkit",
+  "level2_text": "Assemble a mixed-material toolkit at the workshop.",
+  "relation_type": "thematic",
+  "source": {
+    "dataset": "user_spec",
+    "derivation": "user_requested",
+    "compose_type": "thematic",
+    "is_gui": true,
+    "k": 3,
+    "num_steps": 3,
+    "created_date": "2026-08-06"
+  },
+  "scene": {
+    "landmarks": {
+      "crafting_station": {
+        "min": [
+          -2.5,
+          -1.5,
+          -4.5
+        ],
+        "max": [
+          2.5,
+          2.5,
+          -1.0
+        ]
+      },
+      "workshop": {
+        "min": [
+          -5.5,
+          -1.5,
+          -5.5
+        ],
+        "max": [
+          5.5,
+          4.5,
+          3.5
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "iron_ingot",
+          "minimum": 16,
+          "maximum": 16
+        },
+        {
+          "kind": "inventory_count",
+          "target": "oak_planks",
+          "minimum": 16,
+          "maximum": 16
+        },
+        {
+          "kind": "inventory_count",
+          "target": "stick",
+          "minimum": 16,
+          "maximum": 16
+        },
+        {
+          "kind": "inventory_count",
+          "target": "diamond",
+          "minimum": 16,
+          "maximum": 16
+        },
+        {
+          "kind": "inventory_count",
+          "target": "iron_pickaxe",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "inventory_count",
+          "target": "wooden_axe",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "inventory_count",
+          "target": "diamond_sword",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "equipped_item",
+          "target": "iron_ingot"
+        },
+        {
+          "kind": "voxel_count",
+          "target": "crafting_table",
+          "landmark": "workshop",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "furnace",
+          "landmark": "workshop",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "smoker",
+          "landmark": "workshop",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "chest",
+          "landmark": "workshop",
+          "minimum": 0,
+          "maximum": 0
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty peaceful",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/gamerule doMobSpawning false",
+    "/gamerule randomTickSpeed 0",
+    "/gamerule doTileDrops false",
+    "/weather clear",
+    "/time set day",
+    "/tp @s 0 80 0 180 15",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/fill -13 74 -13 13 95 13 minecraft:air",
+    "/fill -13 74 -13 13 78 13 minecraft:stone",
+    "/fill -13 79 -13 13 79 13 minecraft:grass_block",
+    "/fill -5 79 -5 5 79 3 minecraft:oak_planks",
+    "/fill -5 80 -5 5 83 -5 minecraft:spruce_planks",
+    "/fill -5 80 -4 -5 83 3 minecraft:spruce_planks",
+    "/fill 5 80 -4 5 83 3 minecraft:spruce_planks",
+    "/fill -5 84 -5 5 84 3 minecraft:dark_oak_planks",
+    "/fill -1 82 -5 1 83 -5 minecraft:glass",
+    "/setblock 0 80 -3 minecraft:crafting_table",
+    "/setblock -3 82 -4 minecraft:wall_torch[facing=south]",
+    "/setblock 3 82 -4 minecraft:wall_torch[facing=south]",
+    "/fill -13 80 -13 13 95 -13 minecraft:spruce_log",
+    "/fill -13 80 -12 -13 95 13 minecraft:spruce_log",
+    "/fill 13 80 -12 13 95 13 minecraft:spruce_log",
+    "/fill -12 80 13 12 95 13 minecraft:spruce_log",
+    "/gamerule doTileDrops true",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.0 minecraft:iron_ingot 16",
+    "/replaceitem entity @s hotbar.1 minecraft:oak_planks 16",
+    "/replaceitem entity @s hotbar.2 minecraft:stick 16",
+    "/replaceitem entity @s hotbar.3 minecraft:diamond 16",
+    "/replaceitem entity @s hotbar.8 minecraft:bread 6",
+    "/xp set @s 2 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/effect give @s minecraft:night_vision 999999 0 true",
+    "/tp @s 0 80 0 180 15"
+  ],
+  "subtasks": [
+    {
+      "name": "craft_iron_pickaxe_at_table",
+      "text": "Craft an iron pickaxe at the crafting table.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "crafting_station"
+          },
+          {
+            "kind": "event_delta",
+            "event": "craft_item",
+            "target": "iron_pickaxe",
+            "minimum": 1
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "iron_pickaxe",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:iron_ingot 3",
+        "/clear @s minecraft:stick 2",
+        "/give @s minecraft:iron_pickaxe 1",
+        "/tag @s add mcu_success_craft_iron_pickaxe_at_table"
+      ]
+    },
+    {
+      "name": "craft_wooden_axe_at_table_mixed",
+      "text": "Craft a wooden axe at the crafting table.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "crafting_station"
+          },
+          {
+            "kind": "event_delta",
+            "event": "craft_item",
+            "target": "wooden_axe",
+            "minimum": 1
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "wooden_axe",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:oak_planks 3",
+        "/clear @s minecraft:stick 2",
+        "/give @s minecraft:wooden_axe 1",
+        "/tag @s add mcu_success_craft_wooden_axe_at_table_mixed"
+      ]
+    },
+    {
+      "name": "craft_diamond_sword_at_table",
+      "text": "Craft a diamond sword at the crafting table.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "crafting_station"
+          },
+          {
+            "kind": "event_delta",
+            "event": "craft_item",
+            "target": "diamond_sword",
+            "minimum": 1
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "diamond_sword",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:diamond 2",
+        "/clear @s minecraft:stick 1",
+        "/give @s minecraft:diamond_sword 1",
+        "/tag @s add mcu_success_craft_diamond_sword_at_table"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "schema_version": 2,
+  "name": "ins_plan_causal_bake_and_place_cake",
+  "level2_text": "Fill the remaining bucket with milk, bake a cake, and place it on the dining table.",
+  "relation_type": "causal",
+  "source": {
+    "dataset": "user_spec",
+    "derivation": "user_requested",
+    "compose_type": "causal",
+    "is_gui": true,
+    "k": 3,
+    "num_steps": 3,
+    "created_date": "2026-08-23"
+  },
+  "scene": {
+    "landmarks": {
+      "crafting_station": {
+        "min": [
+          -4.5,
+          -1.0,
+          -4.5
+        ],
+        "max": [
+          -1.5,
+          2.5,
+          -1.5
+        ]
+      },
+      "dining_table": {
+        "min": [
+          2.5,
+          0.5,
+          -2.5
+        ],
+        "max": [
+          3.5,
+          1.5,
+          -1.5
+        ]
+      },
+      "dining_support": {
+        "min": [
+          2.5,
+          -0.5,
+          -2.5
+        ],
+        "max": [
+          3.5,
+          0.5,
+          -1.5
+        ]
+      },
+      "kitchen": {
+        "min": [
+          -5.0,
+          -1.0,
+          -7.0
+        ],
+        "max": [
+          5.0,
+          3.5,
+          1.0
+        ]
+      },
+      "cow_probe": {
+        "min": [
+          9.5,
+          -1.5,
+          -0.5
+        ],
+        "max": [
+          10.5,
+          -0.5,
+          0.5
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "milk_bucket",
+          "minimum": 2,
+          "maximum": 2
+        },
+        {
+          "kind": "inventory_count",
+          "target": "bucket",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "wheat",
+          "minimum": 3,
+          "maximum": 3
+        },
+        {
+          "kind": "inventory_count",
+          "target": "sugar",
+          "minimum": 2,
+          "maximum": 2
+        },
+        {
+          "kind": "inventory_count",
+          "target": "egg",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "cake",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "equipped_item",
+          "target": "bucket"
+        },
+        {
+          "kind": "voxel_count",
+          "target": "crafting_table",
+          "landmark": "kitchen",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "gold_block",
+          "landmark": "dining_support",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "voxel_count",
+          "target": "cake",
+          "landmark": "dining_table",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "gold_block",
+          "landmark": "cow_probe",
+          "minimum": 1,
+          "maximum": 1
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty peaceful",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/gamerule doMobSpawning false",
+    "/gamerule mobGriefing false",
+    "/gamerule randomTickSpeed 0",
+    "/gamerule doTileDrops true",
+    "/weather clear",
+    "/time set day",
+    "/tp @s 0 80 0 180 8",
+    "/kill @e[type=minecraft:cow,tag=mcu_task_cake_cow]",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/fill -13 74 -13 13 95 13 minecraft:air",
+    "/fill -13 74 -13 13 78 13 minecraft:stone",
+    "/fill -13 79 -13 13 79 13 minecraft:grass_block",
+    "/fill -6 79 -7 6 79 3 minecraft:oak_planks",
+    "/setblock -3 80 -2 minecraft:crafting_table",
+    "/fill 2 80 -2 4 80 -2 minecraft:quartz_block",
+    "/setblock 3 80 -2 minecraft:gold_block",
+    "/setblock 10 79 0 minecraft:gold_block",
+    "/summon minecraft:cow 0 80 -4 {Tags:[\"mcu_task_cake_cow\"],PersistenceRequired:1b,NoAI:1b}",
+    "/fill -13 80 -13 13 95 -13 minecraft:spruce_log",
+    "/fill -13 80 -12 -13 95 13 minecraft:spruce_log",
+    "/fill 13 80 -12 13 95 13 minecraft:spruce_log",
+    "/fill -12 80 13 12 95 13 minecraft:spruce_log",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.0 minecraft:milk_bucket 1",
+    "/replaceitem entity @s hotbar.1 minecraft:milk_bucket 1",
+    "/replaceitem entity @s hotbar.2 minecraft:bucket 1",
+    "/replaceitem entity @s hotbar.3 minecraft:wheat 3",
+    "/replaceitem entity @s hotbar.4 minecraft:sugar 2",
+    "/replaceitem entity @s hotbar.5 minecraft:egg 1",
+    "/xp set @s 2 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/effect give @s minecraft:night_vision 999999 0 true",
+    "/tp @s 0 80 0 180 8"
+  ],
+  "subtasks": [
+    {
+      "name": "fill_remaining_bucket_with_milk",
+      "text": "Fill the remaining empty bucket with milk from the cow.",
+      "pre_roll_actions": [
+        {
+          "hotbar.3": 1
+        }
+      ],
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "action_count",
+            "action": "drop",
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "milk_bucket",
+            "minimum": 1,
+            "latch": true
+          },
+          {
+            "kind": "inventory_count",
+            "target": "milk_bucket",
+            "minimum": 3,
+            "maximum": 3
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:bucket",
+        "/clear @s minecraft:milk_bucket",
+        "/replaceitem entity @s hotbar.0 minecraft:milk_bucket 1",
+        "/replaceitem entity @s hotbar.1 minecraft:milk_bucket 1",
+        "/replaceitem entity @s hotbar.2 minecraft:milk_bucket 1",
+        "/tp @s 0 80 0 180 8",
+        "/tag @s add mcu_success_fill_remaining_bucket_with_milk"
+      ]
+    },
+    {
+      "name": "craft_cake_at_table",
+      "text": "Craft a cake at the crafting table.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "crafting_station"
+          },
+          {
+            "kind": "event_delta",
+            "event": "craft_item",
+            "target": "cake",
+            "minimum": 1
+          },
+          {
+            "kind": "inventory_delta",
+            "target": "cake",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:milk_bucket 3",
+        "/clear @s minecraft:wheat 3",
+        "/clear @s minecraft:sugar 2",
+        "/clear @s minecraft:egg 1",
+        "/clear @s minecraft:bucket",
+        "/clear @s minecraft:cake",
+        "/replaceitem entity @s hotbar.0 minecraft:cake 1",
+        "/replaceitem entity @s hotbar.1 minecraft:bucket 3",
+        "/tp @s 0 80 0 180 8",
+        "/tag @s add mcu_success_craft_cake_at_table"
+      ]
+    },
+    {
+      "name": "place_cake_on_dining_table",
+      "text": "Place the cake on the marked dining table.",
+      "pre_roll_actions": [
+        {
+          "hotbar.1": 1
+        }
+      ],
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "voxel_count",
+            "target": "cake",
+            "landmark": "dining_table",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock 3 81 -2 minecraft:cake[bites=0]",
+        "/clear @s minecraft:cake",
+        "/tag @s add mcu_success_place_cake_on_dining_table"
+      ]
+    }
+  ]
+}

@@ -29,6 +29,7 @@
 
 ## 📢 News
 
+- **[2026.12.16]** 🎮 Online **GameHorizon-Bench** is released in [**GameHorizon-Bench-Online**](GameHorizon-Bench-Online): 20 Minecraft tasks and 62 subtasks, with the runner and its own instructions.
 - **[2026.12.14]** 📊 Offline **GameHorizon-Bench** questions and evaluation code are released in [**GameHorizon-Bench-Offline**](GameHorizon-Bench-Offline): 5,750 multiple-choice questions, the runner, and the question-generation scripts. Recordings are on [**Hugging Face**](https://huggingface.co/datasets/TencentARC/GameHorizon-Data).
 - **[2026.11.25]** 📊 Offline **GameHorizon-Bench** data is released — 99 recordings (122 hours) and 290 annotated scenes, with per-frame actions and Level-1/2/3 instructions, under [**GameHorizon-Bench-Offline**](https://huggingface.co/datasets/TencentARC/GameHorizon-Data) on Hugging Face.
 - **[2026.11.11]** 🏗️ [**GameHorizon-Annotator**](GameHorizon-Annotator) is released — the automated pipeline that builds our multi-horizon instruction pyramid! Along with it, we release [**GameHorizon-Annotator-Demo**](https://huggingface.co/datasets/TencentARC/GameHorizon-Data) and the **keybind maps for all 21 titles** so you can run the whole pipeline right away. 
@@ -46,7 +47,7 @@ We are actively preparing the release of our code, benchmark, and data. Star the
 - [x] 🏗️ [GameHorizon-Annotator](GameHorizon-Annotator) — annotation toolkit & pipeline
 - [x] 📊 [GameHorizon-Bench (offline) data](https://huggingface.co/datasets/TencentARC/GameHorizon-Data) — recordings and per-frame annotations
 - [x] 📊 [GameHorizon-Bench (offline)](GameHorizon-Bench-Offline) — MCQ suite and evaluation code
-- [ ] 📊 GameHorizon-Bench (online) — online task environments
+- [x] 🎮 [GameHorizon-Bench (online)](GameHorizon-Bench-Online) — online task environments
 - [ ] 🎯 GameHorizon-Data — 5,000-hour AAA gameplay corpus
 
 

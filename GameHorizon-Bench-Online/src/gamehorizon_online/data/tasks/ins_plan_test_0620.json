@@ -1,0 +1,276 @@
+{
+  "schema_version": 2,
+  "name": "ins_plan_test_0620",
+  "level2_text": "Secure and light the tunnel to mine coal and iron.",
+  "relation_type": "thematic",
+  "source": {
+    "dataset": "ins-plan-local/test",
+    "id": "pokey-cyan-spitz-f153ac423f61-20220102-225852_scene_0000_g0_compose_4563_3",
+    "idx": 620,
+    "episode_id": "pokey-cyan-spitz-f153ac423f61-20220102-225852_scene_0000",
+    "obs_frame": 4563,
+    "compose_type": "thematic",
+    "is_gui": false,
+    "k": 3,
+    "num_steps": 3,
+    "derivation": {
+      "kind": "append_user_requested_level1",
+      "appended_level1": "Mine iron ore."
+    }
+  },
+  "scene": {
+    "landmarks": {
+      "tunnel": {
+        "min": [
+          -2.5,
+          -1.5,
+          -8.5
+        ],
+        "max": [
+          2.5,
+          3.5,
+          1.5
+        ]
+      },
+      "repair_gap": {
+        "min": [
+          -1.5,
+          -2.0,
+          -4.5
+        ],
+        "max": [
+          1.5,
+          0.0,
+          -1.5
+        ]
+      },
+      "ore_seam": {
+        "min": [
+          -2.5,
+          -1.5,
+          -9.5
+        ],
+        "max": [
+          2.5,
+          3.5,
+          -5.5
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "cobblestone",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "torch",
+          "minimum": 8,
+          "maximum": 8
+        },
+        {
+          "kind": "inventory_count",
+          "target": "stone_pickaxe",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "kind": "inventory_count",
+          "target": "coal",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "inventory_count",
+          "target": "iron_ore",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "equipped_item",
+          "target": "cobblestone"
+        },
+        {
+          "kind": "voxel_count",
+          "target": "cobblestone",
+          "landmark": "repair_gap",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "torch",
+          "landmark": "tunnel",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "wall_torch",
+          "landmark": "tunnel",
+          "minimum": 0,
+          "maximum": 0
+        },
+        {
+          "kind": "voxel_count",
+          "target": "coal_ore",
+          "landmark": "ore_seam",
+          "minimum": 3,
+          "maximum": 3
+        },
+        {
+          "kind": "voxel_count",
+          "target": "iron_ore",
+          "landmark": "ore_seam",
+          "minimum": 3,
+          "maximum": 3
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty peaceful",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/gamerule doMobSpawning false",
+    "/gamerule randomTickSpeed 0",
+    "/gamerule doTileDrops false",
+    "/weather clear",
+    "/time set midnight",
+    "/tp @s 0 80 0 180 18",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/fill -13 74 -13 13 95 13 minecraft:air",
+    "/fill -13 74 -13 13 78 13 minecraft:stone",
+    "/fill -6 79 -11 6 85 3 minecraft:stone",
+    "/fill -2 80 -7 2 82 2 minecraft:air",
+    "/setblock 0 79 -3 minecraft:air",
+    "/setblock 0 78 -3 minecraft:air",
+    "/setblock -1 80 -8 minecraft:coal_ore",
+    "/setblock 0 80 -8 minecraft:coal_ore",
+    "/setblock 1 80 -8 minecraft:coal_ore",
+    "/setblock -1 81 -8 minecraft:iron_ore",
+    "/setblock 0 81 -8 minecraft:iron_ore",
+    "/setblock 1 81 -8 minecraft:iron_ore",
+    "/setblock -2 80 -6 minecraft:andesite",
+    "/setblock 2 80 -6 minecraft:granite",
+    "/gamerule doTileDrops true",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.0 minecraft:cobblestone 1",
+    "/replaceitem entity @s hotbar.1 minecraft:torch 8",
+    "/replaceitem entity @s hotbar.2 minecraft:stone_pickaxe 1",
+    "/replaceitem entity @s hotbar.8 minecraft:bread 6",
+    "/xp set @s 2 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/effect give @s minecraft:night_vision 999999 0 true",
+    "/tp @s 0 80 0 180 18"
+  ],
+  "subtasks": [
+    {
+      "name": "fill_passage_gap_with_cobblestone",
+      "text": "Fill a gap in the passage using cobblestone.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "voxel_count",
+            "target": "cobblestone",
+            "landmark": "repair_gap",
+            "minimum": 1
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock 0 79 -3 minecraft:cobblestone",
+        "/clear @s minecraft:cobblestone 1",
+        "/replaceitem entity @s hotbar.0 minecraft:torch 8",
+        "/replaceitem entity @s hotbar.1 minecraft:air",
+        "/tp @s 0 80 0 180 5",
+        "/tag @s add mcu_success_fill_passage_gap_with_cobblestone"
+      ]
+    },
+    {
+      "name": "place_torch_in_mine",
+      "text": "Place a torch in the mine.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "action_count",
+            "action": "use",
+            "minimum": 1
+          },
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "voxel_count",
+                "target": "torch",
+                "landmark": "tunnel",
+                "minimum": 1
+              },
+              {
+                "kind": "voxel_count",
+                "target": "wall_torch",
+                "landmark": "tunnel",
+                "minimum": 1
+              }
+            ]
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/setblock 1 80 -5 minecraft:torch",
+        "/clear @s minecraft:torch 1",
+        "/replaceitem entity @s hotbar.0 minecraft:stone_pickaxe 1",
+        "/replaceitem entity @s hotbar.1 minecraft:torch 7",
+        "/replaceitem entity @s hotbar.2 minecraft:air",
+        "/tp @s 0 80 -4 180 0",
+        "/tag @s add mcu_success_place_torch_in_mine"
+      ]
+    },
+    {
+      "name": "mine_coal_ore",
+      "text": "Mine coal ore.",
+      "objective": {
+        "kind": "event_delta",
+        "event": "mine_block",
+        "target": "coal_ore",
+        "minimum": 1
+      },
+      "success_state_commands": [
+        "/setblock 0 80 -8 minecraft:stone",
+        "/give @s minecraft:coal 1",
+        "/tag @s add mcu_success_mine_coal_ore"
+      ]
+    },
+    {
+      "name": "mine_iron_ore",
+      "text": "Mine iron ore.",
+      "objective": {
+        "kind": "event_delta",
+        "event": "mine_block",
+        "target": "iron_ore",
+        "minimum": 1
+      },
+      "success_state_commands": [
+        "/setblock 0 81 -8 minecraft:stone",
+        "/give @s minecraft:iron_ore 1",
+        "/tag @s add mcu_success_mine_iron_ore"
+      ]
+    }
+  ]
+}

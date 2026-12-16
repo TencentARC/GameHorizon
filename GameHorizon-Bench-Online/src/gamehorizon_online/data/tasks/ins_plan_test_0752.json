@@ -1,0 +1,181 @@
+{
+  "schema_version": 2,
+  "name": "ins_plan_test_0752",
+  "level2_text": "Store items from your inventory into the chest.",
+  "relation_type": "thematic",
+  "source": {
+    "dataset": "ins-plan-local/test",
+    "id": "jumpy-denim-lion-fc0d6fe7fd8d-20211229-001629_scene_0000_g1_compose_5086_2",
+    "idx": 752,
+    "episode_id": "jumpy-denim-lion-fc0d6fe7fd8d-20211229-001629_scene_0000",
+    "obs_frame": 5086,
+    "compose_type": "thematic",
+    "is_gui": true,
+    "k": 2,
+    "num_steps": 2
+  },
+  "scene": {
+    "landmarks": {
+      "chest_station": {
+        "min": [
+          -2.5,
+          -1.0,
+          -5.5
+        ],
+        "max": [
+          1.5,
+          2.5,
+          -1.5
+        ]
+      },
+      "work_area": {
+        "min": [
+          -4.5,
+          -1.0,
+          -6.5
+        ],
+        "max": [
+          4.5,
+          3.5,
+          -1.5
+        ]
+      }
+    },
+    "assertion": {
+      "kind": "all",
+      "conditions": [
+        {
+          "kind": "inventory_count",
+          "target": "iron_ingot",
+          "minimum": 4,
+          "maximum": 4
+        },
+        {
+          "kind": "inventory_count",
+          "target": "bread",
+          "minimum": 6,
+          "maximum": 6
+        },
+        {
+          "kind": "equipped_item",
+          "target": "iron_ingot"
+        },
+        {
+          "kind": "voxel_count",
+          "target": "chest",
+          "landmark": "work_area",
+          "minimum": 2
+        }
+      ]
+    }
+  },
+  "custom_init_commands": [
+    "/gamerule sendCommandFeedback false",
+    "/gamemode survival @s",
+    "/difficulty peaceful",
+    "/gamerule doDaylightCycle false",
+    "/gamerule doWeatherCycle false",
+    "/gamerule randomTickSpeed 0",
+    "/gamerule doTileDrops false",
+    "/weather clear",
+    "/time set day",
+    "/tp @s 0 80 0 180 10",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/fill -13 74 -13 13 95 13 minecraft:air",
+    "/fill -13 74 -13 13 78 13 minecraft:stone",
+    "/fill -13 79 -13 13 79 13 minecraft:oak_planks",
+    "/fill -6 80 -6 6 83 -6 minecraft:stone_bricks",
+    "/fill -6 80 -5 -6 83 2 minecraft:oak_planks",
+    "/fill 6 80 -5 6 83 2 minecraft:oak_planks",
+    "/setblock -1 80 -3 minecraft:chest[facing=south,type=right]",
+    "/setblock 0 80 -3 minecraft:chest[facing=south,type=left]",
+    "/setblock -4 80 -4 minecraft:barrel",
+    "/setblock 4 80 -4 minecraft:barrel",
+    "/gamerule doTileDrops true",
+    "/kill @e[type=minecraft:item,distance=..24]",
+    "/clear @s",
+    "/replaceitem entity @s hotbar.0 minecraft:iron_ingot 4",
+    "/replaceitem entity @s hotbar.8 minecraft:bread 6",
+    "/xp set @s 2 levels",
+    "/effect give @s minecraft:instant_health 1 10 true",
+    "/effect give @s minecraft:saturation 1 10 true",
+    "/effect clear @s",
+    "/effect give @s minecraft:night_vision 999999 0 true",
+    "/tp @s 0 80 0 180 10"
+  ],
+  "subtasks": [
+    {
+      "name": "store_iron_ingots_in_chest",
+      "text": "Store the iron ingots in the chest.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "chest_station"
+          },
+          {
+            "kind": "inventory_count",
+            "target": "iron_ingot",
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "kind": "inventory_count",
+            "target": "bread",
+            "minimum": 6,
+            "maximum": 6
+          },
+          {
+            "kind": "action_count",
+            "action": "drop",
+            "minimum": 0,
+            "maximum": 0
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:iron_ingot",
+        "/data merge block 0 80 -3 {Items:[{Slot:0b,id:\"minecraft:iron_ingot\",Count:4b}]}",
+        "/tp @s 0 80 0 180 10",
+        "/tag @s add mcu_success_store_iron_ingots_in_chest"
+      ]
+    },
+    {
+      "name": "store_bread_in_chest",
+      "text": "Store the bread in the chest.",
+      "objective": {
+        "kind": "all",
+        "conditions": [
+          {
+            "kind": "gui_in_zone",
+            "landmark": "chest_station"
+          },
+          {
+            "kind": "inventory_count",
+            "target": "bread",
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "kind": "inventory_count",
+            "target": "iron_ingot",
+            "minimum": 0,
+            "maximum": 0
+          },
+          {
+            "kind": "action_count",
+            "action": "drop",
+            "minimum": 0,
+            "maximum": 0
+          }
+        ]
+      },
+      "success_state_commands": [
+        "/clear @s minecraft:bread",
+        "/data merge block 0 80 -3 {Items:[{Slot:0b,id:\"minecraft:iron_ingot\",Count:4b},{Slot:1b,id:\"minecraft:bread\",Count:6b}]}",
+        "/tag @s add mcu_success_store_bread_in_chest"
+      ]
+    }
+  ]
+}
